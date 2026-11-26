@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Murmur architecture
+
+- Keep language-specific question content, choices, and term mappings in JSON packs; run shared safety logic only on coded concepts so languages never fork safety behavior.
