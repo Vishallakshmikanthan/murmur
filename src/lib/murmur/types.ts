@@ -19,13 +19,50 @@ export type UrgentOption = {
   label: string;
 };
 
+export type LanguagePackUI = {
+  chooseLanguage: string;
+  sayLanguage: string;
+  patient: string;
+  doctor: string;
+  demo: string;
+  tryDemo: string;
+  tapOrSpeak: string;
+  voiceUnavailable: string;
+  heard: string;
+  correct: string;
+  change: string;
+  listen: string;
+  notSure: string;
+  none: string;
+  skip: string;
+  callStaff: string;
+  continue: string;
+  handover: string;
+  patientReported: string;
+  urgentNotice: string;
+  summary: string;
+  redFlags: string;
+  unclear: string;
+  originalWords: string;
+  translation: string;
+  translationPending: string;
+  noAudioSaved: string;
+  prototypeNote: string;
+  staffHasDetails: string;
+  helper: string;
+  readBack: string;
+  language: string;
+  choose: string;
+  today: string;
+};
+
 export type LanguagePack = {
   code: string;
   speechCode: string;
   name: string;
   native: string;
   direction: string;
-  ui: Record<string, string>;
+  ui: LanguagePackUI;
   questions: Record<IntakeField, string>;
   options: {
     role: Record<string, string>;
@@ -35,7 +72,11 @@ export type LanguagePack = {
     duration: Record<string, string>;
     severity: Record<string, string>;
     allergies: Record<string, string>;
-    yesNo: Record<string, string>;
+    yesNo: {
+      yes: string;
+      no: string;
+      unknown: string;
+    };
     urgent: UrgentOption[];
     clarity: Record<string, string[]>;
   };

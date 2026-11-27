@@ -80,7 +80,11 @@ export function conceptsForAnswer(
       known: "ALLERGY_REPORTED",
       unsure: "ALLERGY_UNCONFIRMED",
     },
-    pregnancy: { yes: "PREGNANCY_POSSIBLE", no: "PREGNANCY_NOT_REPORTED", unknown: "PREGNANCY_UNCLEAR" },
+    pregnancy: {
+      yes: "PREGNANCY_POSSIBLE",
+      no: "PREGNANCY_NOT_REPORTED",
+      unknown: "PREGNANCY_UNCLEAR",
+    },
   };
   const mapped = conceptByField[field]?.[key];
   if (mapped) return [mapped];
@@ -95,6 +99,17 @@ export function allConcepts(answers: IntakeAnswers): string[] {
 
 export function getActiveRedFlags(answers: IntakeAnswers): string[] {
   return findRedFlags(allConcepts(answers));
+}
+
+export function clarificationConcept(term: string, index: number): string[] {
+  const map: Record<string, string[]> = {
+    gas: ["SYMPTOM_BURNING", "SYMPTOM_BLOATING", "SYMPTOM_CHEST_PRESSURE"],
+    sugar: ["SYMPTOM_BLOOD_SUGAR_CONCERN", "SYMPTOM_SWEET_TASTE", "SYMPTOM_OTHER_CLARIFIED"],
+    weakness: ["SYMPTOM_GENERAL_FATIGUE", "SYMPTOM_ONE_SIDED_WEAKNESS", "SYMPTOM_OTHER_CLARIFIED"],
+    heat: ["SYMPTOM_FEELING_HOT", "SYMPTOM_MEASURED_FEVER", "SYMPTOM_BURNING"],
+  };
+  const concept = map[term]?.[index];
+  return concept ? [concept] : [];
 }
 
 export function makeAnswer(
@@ -122,20 +137,24 @@ export function answerLabel(
     }
     return answer.value.join(", ");
   }
-  const optionList = field === "pregnancy" ? pack.options.yesNo : pack.options[field as keyof LanguagePack["options"]];
+  const optionList = (
+    field === "pregnancy"
+      ? pack.options.yesNo
+      : pack.options[field as keyof LanguagePack["options"]]
+  ) as Record<string, string> | undefined;
   if (optionList && !Array.isArray(optionList) && answer.value in optionList) {
-    return optionList[answer.value] as string;
+    return optionList[answer.value];
+  }
+  if (field === "clarification" && answer.context) {
+    const index = Number(answer.value);
+    const choices = pack.options.clarity[answer.context];
+    if (Number.isInteger(index) && choices?.[index]) return choices[index];
   }
   if (field === "clarification") {
     return answer.value;
   }
   if (answer.value === "none") return pack.ui.none;
   if (answer.value === "unknown") return pack.ui.notSure;
-  if (field === "clarification" && answer.context) {
-    const index = Number(answer.value);
-    const choices = pack.options.clarity[answer.context];
-    if (Number.isInteger(index) && choices?.[index]) return choices[index];
-  }
   return answer.value;
 }
 
