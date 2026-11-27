@@ -1,4 +1,4 @@
-- [ ] Create shared coded intake logic and all 11 JSON language packs.
-- [ ] Build the patient intake, scripted demos, and doctor handover screen.
-- [ ] Verify the safety tests, home page metadata, and live preview.
-- [ ] Commit the completed prototype changes.
+- [x] Create shared coded intake logic and all 11 JSON language packs.
+- [x] Build the patient intake, scripted demos, and doctor handover screen.
+- [x] Verify the safety tests, home page metadata, and live preview.
+- [x] Commit the completed prototype changes.
