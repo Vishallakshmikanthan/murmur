@@ -1,0 +1,1556 @@
+import {
+  Activity,
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Clock,
+  Globe,
+  Languages,
+  Mic,
+  MicOff,
+  PhoneCall,
+  Pill,
+  Play,
+  RotateCcw,
+  ShieldCheck,
+  Sparkles,
+  Stethoscope,
+  User,
+  Users,
+  Volume2,
+  VolumeX,
+} from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+
+import { BodyMap } from "@/components/murmur/BodyMap";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { DEMO_SCENARIOS, type DemoId } from "@/lib/murmur/demos";
+import {
+  answerLabel,
+  clarificationConcept,
+  getActiveRedFlags,
+  getFlowFields,
+  makeAnswer,
+  resolveAmbiguousTerm,
+} from "@/lib/murmur/flow";
+import { LANGUAGE_PACKS, getLanguagePack } from "@/lib/murmur/languages";
+import {
+  isAffirmative,
+  isNegative,
+  isSpeechRecognitionSupported,
+  matchMedicineName,
+  matchSpokenLanguage,
+  matchSpokenOption,
+  speakText,
+  stopSpeaking,
+} from "@/lib/murmur/speech";
+import type { IntakeAnswer, IntakeAnswers, IntakeField, LanguagePack } from "@/lib/murmur/types";
+
+export type IntakeSessionState = {
+  sourceLanguageCode: string;
+  currentLanguageCode: string;
+  answers: IntakeAnswers;
+  redFlags: string[];
+  interpreterNeeded: boolean;
+  unsupportedDialectName?: string;
+  soundAlikeMedicines: string[];
+  demoTitle?: string;
+  translatedComplaint?: string;
+};
+
+type PatientIntakeProps = {
+  session: IntakeSessionState;
+  onUpdateSession: (next: IntakeSessionState) => void;
+  onOpenDoctor: () => void;
+  onLoadDemo: (demoId: DemoId) => void;
+};
+
+type Phase = "language" | "question" | "confirm" | "readback" | "handover" | "urgent";
+
+type PendingConfirm = {
+  field: IntakeField;
+  answer: IntakeAnswer;
+  displayLabel: string;
+  extraClarifyTerm?: string;
+  soundAlikeMed?: string;
+};
+
+type SpeechRecInstance = {
+  lang: string;
+  interimResults: boolean;
+  continuous: boolean;
+  maxAlternatives: number;
+  onresult: ((event: SpeechRecognitionEventLike) => void) | null;
+  onerror: ((event: { error: string }) => void) | null;
+  onend: (() => void) | null;
+  start: () => void;
+  stop: () => void;
+};
+
+type SpeechRecognitionEventLike = {
+  results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }> & { isFinal?: boolean }>;
+};
+
+const VOICE_SAMPLES_BY_LANG: Record<string, Record<string, string[]>> = {
+  en: {
+    complaint: ["I have gas and heavy chest pain", "Headache and dizziness for 3 days"],
+    duration: ["3 days", "Today", "About a week"],
+    medicines: ["Metformn", "Amlodipine", "BP tablet"],
+    conditions: ["BP and Sugar", "Asthma"],
+  },
+  ta: {
+    complaint: ["வயிற்றில் gas மாதிரி இருக்கு, மார்பும் கனமாக அழுத்துகிறது."],
+    duration: ["௩ நாட்கள்", "இன்று"],
+    medicines: ["Metformn", "BP tablet"],
+    conditions: ["சர்க்கரை நோய்"],
+  },
+  hi: {
+    complaint: ["मेरे सिर में दर्द है और चक्कर आते हैं।", "पेट में गैस और जलन है"],
+    duration: ["तीन दिन", "आज"],
+    medicines: ["BP की दवा", "Metformn"],
+    conditions: ["उच्च रक्तचाप"],
+  },
+  bn: {
+    complaint: ["পেটে গ্যাস আর ফাঁপা লাগছে।"],
+    duration: ["আজ", "৩ দিন"],
+    medicines: ["Metformin"],
+    conditions: ["Diabetes"],
+  },
+};
+
+function getFieldIcon(field: IntakeField) {
+  switch (field) {
+    case "role":
+      return <Users className="field-icon" aria-hidden="true" />;
+    case "age":
+    case "sex":
+      return <User className="field-icon" aria-hidden="true" />;
+    case "duration":
+      return <Clock className="field-icon" aria-hidden="true" />;
+    case "severity":
+      return <Activity className="field-icon" aria-hidden="true" />;
+    case "symptoms":
+      return <AlertTriangle className="field-icon" aria-hidden="true" />;
+    case "medicines":
+      return <Pill className="field-icon" aria-hidden="true" />;
+    default:
+      return <Sparkles className="field-icon" aria-hidden="true" />;
+  }
+}
+
+export function PatientIntake({
+  session,
+  onUpdateSession,
+  onOpenDoctor,
+  onLoadDemo,
+}: PatientIntakeProps) {
+  const pack = useMemo(
+    () => getLanguagePack(session.currentLanguageCode),
+    [session.currentLanguageCode],
+  );
+  const [phase, setPhase] = useState<Phase>("language");
+  const [stepIndex, setStepIndex] = useState(0);
+  const [clarifyTerm, setClarifyTerm] = useState<string | undefined>(undefined);
+  const [pendingConfirm, setPendingConfirm] = useState<PendingConfirm | undefined>(undefined);
+  const [editingFromReadback, setEditingFromReadback] = useState(false);
+
+  const [listening, setListening] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [muted, setMuted] = useState(false);
+  const [caption, setCaption] = useState("");
+  const [freeText, setFreeText] = useState("");
+  const [selectedSymptoms, setSelectedSymptoms] = useState<string[]>([]);
+  const [retryCount, setRetryCount] = useState(0);
+  const [showTapFallback, setShowTapFallback] = useState(false);
+  const [silencePrompted, setSilencePrompted] = useState(false);
+  const [silenceLeft, setSilenceLeft] = useState(8);
+  const [q1SecondsLeft, setQ1SecondsLeft] = useState(30);
+  const [languagePickerOpen, setLanguagePickerOpen] = useState(false);
+  const [pictogramMode, setPictogramMode] = useState(false);
+  const [dialectInput, setDialectInput] = useState("");
+  const [showDialectBox, setShowDialectBox] = useState(false);
+  const [activeWalkthrough, setActiveWalkthrough] = useState<{
+    demoId: DemoId;
+    step: number;
+  } | null>(null);
+
+  const recognitionRef = useRef<SpeechRecInstance | null>(null);
+  const silenceTimerRef = useRef<number | null>(null);
+  const silenceTickRef = useRef<number | null>(null);
+  const q1TimerRef = useRef<number | null>(null);
+
+  const [speechAvailable, setSpeechAvailable] = useState(false);
+
+  useEffect(() => {
+    setSpeechAvailable(isSpeechRecognitionSupported());
+    if (typeof window !== "undefined" && "speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+  }, []);
+
+  const say = useCallback(
+    (text: string, slow = false, speechCodeOverride?: string) => {
+      if (muted) return;
+      speakText(text, speechCodeOverride ?? pack.speechCode, slow, setIsSpeaking);
+    },
+    [muted, pack.speechCode],
+  );
+
+  const flowFields = useMemo(() => {
+    const base = getFlowFields(
+      typeof session.answers.age?.value === "string" ? session.answers.age.value : undefined,
+      typeof session.answers.sex?.value === "string" ? session.answers.sex.value : undefined,
+    );
+    if (clarifyTerm || session.answers.clarification) {
+      const complaintIdx = base.indexOf("complaint");
+      if (complaintIdx >= 0) {
+        base.splice(complaintIdx + 1, 0, "clarification");
+      }
+    }
+    return base;
+  }, [
+    session.answers.age?.value,
+    session.answers.sex?.value,
+    session.answers.clarification,
+    clarifyTerm,
+  ]);
+
+  const currentField: IntakeField = flowFields[stepIndex] ?? "role";
+
+  const getQuestionText = useCallback(
+    (field: IntakeField, activePack: LanguagePack): string => {
+      if (field === "clarification" && clarifyTerm) {
+        const choices = activePack.options.clarity[clarifyTerm];
+        if (choices && choices.length > 0) {
+          return `${activePack.questions.clarification} (${choices.join(", ")})`;
+        }
+      }
+      return activePack.questions[field];
+    },
+    [clarifyTerm],
+  );
+
+  const clearTimers = useCallback(() => {
+    if (silenceTimerRef.current !== null) {
+      window.clearTimeout(silenceTimerRef.current);
+      silenceTimerRef.current = null;
+    }
+    if (silenceTickRef.current !== null) {
+      window.clearInterval(silenceTickRef.current);
+      silenceTickRef.current = null;
+    }
+    if (q1TimerRef.current !== null) {
+      window.clearInterval(q1TimerRef.current);
+      q1TimerRef.current = null;
+    }
+  }, []);
+
+  const stopMic = useCallback(() => {
+    clearTimers();
+    try {
+      recognitionRef.current?.stop();
+    } catch {
+      // Ignore
+    }
+    recognitionRef.current = null;
+    setListening(false);
+  }, [clearTimers]);
+
+  useEffect(() => {
+    return () => {
+      stopMic();
+      stopSpeaking();
+    };
+  }, [stopMic]);
+
+  // Speak prompt automatically on phase/step/language transitions
+  useEffect(() => {
+    if (muted) return;
+    if (phase === "language") {
+      say(`${pack.ui.chooseLanguage}. ${pack.ui.sayLanguage}`);
+    } else if (phase === "question") {
+      const slow = retryCount >= 1;
+      say(getQuestionText(currentField, pack), slow);
+    } else if (phase === "confirm" && pendingConfirm) {
+      say(`${pack.ui.heard}: ${pendingConfirm.displayLabel}. ${pack.ui.correct}?`);
+    } else if (phase === "readback") {
+      const summarySpeech = flowFields
+        .map((field) => {
+          const label = answerLabel(field, session.answers[field], pack);
+          return label ? `${pack.questions[field]} ${label}` : "";
+        })
+        .filter(Boolean)
+        .join(". ");
+      say(`${pack.ui.readBack}. ${summarySpeech}`);
+    } else if (phase === "urgent") {
+      say(pack.ui.urgentNotice);
+    } else if (phase === "handover") {
+      say(pack.ui.staffHasDetails);
+    }
+  }, [
+    muted,
+    phase,
+    stepIndex,
+    session.currentLanguageCode,
+    retryCount,
+    pendingConfirm,
+    pack,
+    currentField,
+    getQuestionText,
+    flowFields,
+    session.answers,
+    say,
+  ]);
+
+  const commitAnswer = useCallback(
+    (field: IntakeField, answer: IntakeAnswer, soundAlikeMed?: string, extraTerm?: string) => {
+      const nextAnswers: IntakeAnswers = {
+        ...session.answers,
+        [field]: answer,
+      };
+      const redFlags = getActiveRedFlags(nextAnswers);
+      const nextSoundAlikes =
+        soundAlikeMed && !session.soundAlikeMedicines.includes(soundAlikeMed)
+          ? [...session.soundAlikeMedicines, soundAlikeMed]
+          : session.soundAlikeMedicines;
+
+      onUpdateSession({
+        ...session,
+        answers: nextAnswers,
+        redFlags,
+        soundAlikeMedicines: nextSoundAlikes,
+      });
+
+      setPendingConfirm(undefined);
+      setCaption("");
+      setFreeText("");
+      setRetryCount(0);
+      setShowTapFallback(false);
+      setSilencePrompted(false);
+
+      if (redFlags.length > 0) {
+        setPhase("urgent");
+        return;
+      }
+
+      if (extraTerm) {
+        setClarifyTerm(extraTerm);
+      }
+
+      if (editingFromReadback) {
+        setEditingFromReadback(false);
+        setPhase("readback");
+        return;
+      }
+
+      const nextFields = getFlowFields(
+        typeof nextAnswers.age?.value === "string" ? nextAnswers.age.value : undefined,
+        typeof nextAnswers.sex?.value === "string" ? nextAnswers.sex.value : undefined,
+      );
+      if (extraTerm || clarifyTerm || nextAnswers.clarification) {
+        const idx = nextFields.indexOf("complaint");
+        if (idx >= 0) nextFields.splice(idx + 1, 0, "clarification");
+      }
+
+      if (stepIndex + 1 < nextFields.length) {
+        setStepIndex(stepIndex + 1);
+        setPhase("question");
+      } else {
+        setPhase("readback");
+      }
+    },
+    [session, onUpdateSession, editingFromReadback, clarifyTerm, stepIndex],
+  );
+
+  const stageForConfirmation = useCallback(
+    (
+      field: IntakeField,
+      value: string | string[],
+      confidence = 1,
+      extraCodes?: string[],
+      soundAlikeMed?: string,
+    ) => {
+      const base = makeAnswer(field, value, pack, {
+        confidence,
+        ...(editingFromReadback ? { corrected: true } : {}),
+      });
+      const answer: IntakeAnswer = extraCodes
+        ? {
+            ...base,
+            codes: extraCodes,
+            ...(field === "clarification" && clarifyTerm ? { context: clarifyTerm } : {}),
+          }
+        : base;
+
+      const label =
+        answerLabel(field, answer, pack) ?? (Array.isArray(value) ? value.join(", ") : value);
+      const extraTerm =
+        field === "complaint" && typeof value === "string"
+          ? resolveAmbiguousTerm(value, pack)
+          : undefined;
+
+      setPendingConfirm({
+        field,
+        answer,
+        displayLabel: label,
+        ...(extraTerm ? { extraClarifyTerm: extraTerm } : {}),
+        ...(soundAlikeMed ? { soundAlikeMed } : {}),
+      });
+      setPhase("confirm");
+    },
+    [pack, editingFromReadback, clarifyTerm],
+  );
+
+  const handleLowConfidence = useCallback(
+    (heardText?: string) => {
+      const nextRetry = retryCount + 1;
+      setRetryCount(nextRetry);
+      if (heardText) setCaption(heardText);
+
+      if (nextRetry === 1) {
+        say(getQuestionText(currentField, pack), true);
+      } else if (nextRetry === 2) {
+        setShowTapFallback(true);
+        say(`${pack.ui.tapOrSpeak}. ${getQuestionText(currentField, pack)}`, true);
+      } else {
+        setShowTapFallback(true);
+        say(pack.ui.callStaff);
+      }
+    },
+    [retryCount, getQuestionText, currentField, pack, say],
+  );
+
+  const handleVoiceTranscript = useCallback(
+    (transcript: string, confidence: number) => {
+      setCaption(transcript);
+      if (confidence > 0 && confidence < 0.55) {
+        handleLowConfidence(transcript);
+        return;
+      }
+
+      if (phase === "language") {
+        const matched = matchSpokenLanguage(transcript, LANGUAGE_PACKS);
+        if (matched) {
+          onUpdateSession({
+            ...session,
+            sourceLanguageCode: matched.code,
+            currentLanguageCode: matched.code,
+          });
+          if (!muted) speakText(matched.native, matched.speechCode);
+          setPhase("question");
+          setStepIndex(0);
+        } else {
+          handleLowConfidence(transcript);
+        }
+        return;
+      }
+
+      if (phase === "confirm" && pendingConfirm) {
+        if (isAffirmative(transcript, pack)) {
+          commitAnswer(
+            pendingConfirm.field,
+            pendingConfirm.answer,
+            pendingConfirm.soundAlikeMed,
+            pendingConfirm.extraClarifyTerm,
+          );
+        } else if (isNegative(transcript, pack)) {
+          setPendingConfirm(undefined);
+          setPhase("question");
+        } else {
+          handleLowConfidence(transcript);
+        }
+        return;
+      }
+
+      if (phase === "readback") {
+        if (isAffirmative(transcript, pack)) {
+          setPhase("handover");
+        }
+        return;
+      }
+
+      if (phase === "question") {
+        if (currentField === "complaint") {
+          stageForConfirmation("complaint", transcript, confidence || 0.9);
+          return;
+        }
+        if (currentField === "medicines") {
+          const medMatch = matchMedicineName(transcript);
+          stageForConfirmation(
+            "medicines",
+            medMatch.matchedName,
+            medMatch.confidence,
+            ["MEDICINE_REPORTED"],
+            medMatch.soundAlike ? medMatch.matchedName : undefined,
+          );
+          return;
+        }
+        if (currentField === "conditions") {
+          stageForConfirmation("conditions", transcript, confidence || 0.9, ["CONDITION_REPORTED"]);
+          return;
+        }
+        if (currentField === "clarification" && clarifyTerm) {
+          const choices = pack.options.clarity[clarifyTerm] ?? [];
+          const idx = choices.findIndex((c) =>
+            transcript.toLocaleLowerCase().includes(c.toLocaleLowerCase()),
+          );
+          if (idx >= 0) {
+            stageForConfirmation(
+              "clarification",
+              String(idx),
+              confidence || 0.9,
+              clarificationConcept(clarifyTerm, idx),
+            );
+            return;
+          }
+        }
+
+        const matched = matchSpokenOption(currentField, transcript, pack, LANGUAGE_PACKS);
+        if (matched) {
+          stageForConfirmation(currentField, matched.key, matched.confidence);
+        } else {
+          handleLowConfidence(transcript);
+        }
+      }
+    },
+    [
+      phase,
+      pendingConfirm,
+      pack,
+      currentField,
+      clarifyTerm,
+      session,
+      muted,
+      onUpdateSession,
+      handleLowConfidence,
+      commitAnswer,
+      stageForConfirmation,
+    ],
+  );
+
+  const startMic = useCallback(() => {
+    if (!speechAvailable) {
+      setShowTapFallback(true);
+      return;
+    }
+
+    stopMic();
+    const w = window as unknown as Record<string, new () => SpeechRecInstance>;
+    const SpeechRec = w["SpeechRecognition"] || w["webkitSpeechRecognition"];
+    if (!SpeechRec) {
+      setShowTapFallback(true);
+      return;
+    }
+
+    const rec = new SpeechRec();
+    rec.lang = pack.speechCode;
+    rec.interimResults = true;
+    rec.continuous = currentField === "complaint" && phase === "question";
+    rec.maxAlternatives = 1;
+
+    let gotResult = false;
+
+    rec.onresult = (event) => {
+      gotResult = true;
+      if (silenceTimerRef.current !== null) {
+        window.clearTimeout(silenceTimerRef.current);
+        silenceTimerRef.current = null;
+      }
+      if (silenceTickRef.current !== null) {
+        window.clearInterval(silenceTickRef.current);
+        silenceTickRef.current = null;
+      }
+      const last = event.results[event.results.length - 1];
+      const alt = last?.[0];
+      if (!alt) return;
+      setCaption(alt.transcript);
+      if (last.isFinal !== false) {
+        stopMic();
+        handleVoiceTranscript(alt.transcript, alt.confidence || 0.88);
+      }
+    };
+
+    rec.onerror = () => {
+      stopMic();
+      if (!gotResult) {
+        handleLowConfidence();
+      }
+    };
+
+    rec.onend = () => {
+      setListening(false);
+    };
+
+    recognitionRef.current = rec;
+    setListening(true);
+    setCaption("");
+    setSilenceLeft(8);
+    rec.start();
+
+    silenceTickRef.current = window.setInterval(() => {
+      setSilenceLeft((prev) => (prev > 1 ? prev - 1 : 0));
+    }, 1000);
+
+    // 8-second silence detection
+    silenceTimerRef.current = window.setTimeout(() => {
+      if (!gotResult) {
+        stopMic();
+        if (!silencePrompted) {
+          setSilencePrompted(true);
+          say(getQuestionText(currentField, pack), true);
+        } else {
+          setShowTapFallback(true);
+        }
+      }
+    }, 8000);
+
+    // 30-second max for Q1 free speech
+    if (currentField === "complaint" && phase === "question") {
+      setQ1SecondsLeft(30);
+      q1TimerRef.current = window.setInterval(() => {
+        setQ1SecondsLeft((prev) => {
+          if (prev <= 1) {
+            stopMic();
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+    }
+  }, [
+    speechAvailable,
+    stopMic,
+    pack,
+    currentField,
+    phase,
+    handleVoiceTranscript,
+    handleLowConfidence,
+    silencePrompted,
+    getQuestionText,
+    say,
+  ]);
+
+  const handleSelectLanguage = (code: string) => {
+    const nextPack = getLanguagePack(code);
+    stopMic();
+    onUpdateSession({
+      ...session,
+      sourceLanguageCode: phase === "language" ? code : session.sourceLanguageCode,
+      currentLanguageCode: code,
+    });
+    setLanguagePickerOpen(false);
+    if (phase === "language") {
+      setPhase("question");
+      setStepIndex(0);
+    } else if (!muted) {
+      speakText(nextPack.native, nextPack.speechCode);
+    }
+  };
+
+  const handleMarkNeedsStaff = () => {
+    const nextAnswer: IntakeAnswer = {
+      value: "needs_staff",
+      codes: [],
+      needsStaff: true,
+    };
+    commitAnswer(currentField, nextAnswer);
+  };
+
+  const handleSomeoneElseSpeaking = () => {
+    const nextAnswers: IntakeAnswers = {
+      ...session.answers,
+      role: makeAnswer("role", "helper", pack),
+    };
+    onUpdateSession({ ...session, answers: nextAnswers });
+    say(pack.ui.helper);
+  };
+
+  const handleReset = () => {
+    stopMic();
+    stopSpeaking();
+    setPhase("language");
+    setStepIndex(0);
+    setClarifyTerm(undefined);
+    setPendingConfirm(undefined);
+    setEditingFromReadback(false);
+    setRetryCount(0);
+    setShowTapFallback(false);
+    setPictogramMode(false);
+    setSelectedSymptoms([]);
+    setActiveWalkthrough(null);
+    onUpdateSession({
+      sourceLanguageCode: "en",
+      currentLanguageCode: "en",
+      answers: {},
+      redFlags: [],
+      interpreterNeeded: false,
+      soundAlikeMedicines: [],
+    });
+  };
+
+  // Interactive scripted journey player
+  const startWalkthrough = (demoId: DemoId) => {
+    const demo = DEMO_SCENARIOS.find((d) => d.id === demoId);
+    if (!demo) return;
+    stopMic();
+    setActiveWalkthrough({ demoId, step: 0 });
+    setClarifyTerm(undefined);
+    setPendingConfirm(undefined);
+    setRetryCount(0);
+    setShowTapFallback(false);
+    onUpdateSession({
+      sourceLanguageCode: demo.language,
+      currentLanguageCode: demo.language,
+      answers: {},
+      redFlags: [],
+      interpreterNeeded: false,
+      soundAlikeMedicines: [],
+      demoTitle: demo.title,
+      translatedComplaint: demo.translation,
+    });
+    setPhase("question");
+    setStepIndex(3);
+  };
+
+  const advanceWalkthrough = () => {
+    if (!activeWalkthrough) return;
+    const demo = DEMO_SCENARIOS.find((d) => d.id === activeWalkthrough.demoId);
+    if (!demo) return;
+
+    const { demoId, step } = activeWalkthrough;
+
+    if (demoId === "tamil") {
+      if (step === 0) {
+        setActiveWalkthrough({ demoId, step: 1 });
+        handleVoiceTranscript(demo.complaint, 0.91);
+      } else if (step === 1) {
+        setActiveWalkthrough({ demoId, step: 2 });
+        if (pendingConfirm) {
+          commitAnswer("complaint", pendingConfirm.answer, undefined, "gas");
+        }
+      } else if (step === 2) {
+        setActiveWalkthrough({ demoId, step: 3 });
+        const ans = makeAnswer("clarification", "2", getLanguagePack("ta"));
+        ans.context = "gas";
+        ans.codes = ["SYMPTOM_CHEST_PRESSURE"];
+        commitAnswer("clarification", ans);
+      } else {
+        onLoadDemo("tamil");
+      }
+      return;
+    }
+
+    if (demoId === "hindi") {
+      if (step === 0) {
+        onUpdateSession({
+          ...session,
+          answers: {
+            ...(demo.answers.role ? { role: demo.answers.role } : {}),
+            ...(demo.answers.age ? { age: demo.answers.age } : {}),
+            ...(demo.answers.sex ? { sex: demo.answers.sex } : {}),
+            ...(demo.answers.complaint ? { complaint: demo.answers.complaint } : {}),
+          },
+        });
+        setPhase("question");
+        setStepIndex(5);
+        setActiveWalkthrough({ demoId, step: 1 });
+        handleLowConfidence("दो...");
+      } else if (step === 1) {
+        setActiveWalkthrough({ demoId, step: 2 });
+        handleLowConfidence("तीन...");
+      } else if (step === 2) {
+        setActiveWalkthrough({ demoId, step: 3 });
+        handleVoiceTranscript("तीन दिन", 0.92);
+      } else if (step === 3) {
+        onUpdateSession({
+          ...session,
+          answers: demo.answers,
+        });
+        setPendingConfirm(undefined);
+        setPhase("readback");
+        setActiveWalkthrough({ demoId, step: 4 });
+      } else {
+        onLoadDemo("hindi");
+      }
+      return;
+    }
+
+    if (demoId === "bengali") {
+      if (step === 0) {
+        setActiveWalkthrough({ demoId, step: 1 });
+        handleVoiceTranscript(demo.complaint, 0.93);
+      } else if (step === 1) {
+        setActiveWalkthrough({ demoId, step: 2 });
+        if (pendingConfirm) {
+          commitAnswer("complaint", pendingConfirm.answer, undefined, "gas");
+        }
+      } else if (step === 2) {
+        setActiveWalkthrough({ demoId, step: 3 });
+        handleSelectLanguage("en");
+      } else {
+        onLoadDemo("bengali");
+      }
+    }
+  };
+
+  const progressPercent =
+    phase === "language"
+      ? 5
+      : phase === "handover" || phase === "urgent"
+        ? 100
+        : phase === "readback"
+          ? 92
+          : Math.round(((stepIndex + 1) / Math.max(flowFields.length, 1)) * 85);
+
+  const sampleChips = useMemo(() => {
+    if (phase === "language") return ["தமிழ்", "हिन्दी", "বাংলা", "English"];
+    if (phase === "confirm") return [pack.ui.correct, pack.ui.change];
+    if (phase === "readback") return [pack.ui.correct];
+    const langSamples = VOICE_SAMPLES_BY_LANG[pack.code] ?? VOICE_SAMPLES_BY_LANG["en"];
+    return langSamples?.[currentField] ?? [];
+  }, [phase, pack, currentField]);
+
+  return (
+    <div className="murmur-shell" dir={pack.direction}>
+      <header className="murmur-topbar">
+        <div className="murmur-brand">
+          <span className="murmur-logo-dot" aria-hidden="true" />
+          <div className="brand-text-group">
+            <strong>Murmur</strong>
+            <span className="brand-sub">OPD Voice Intake</span>
+          </div>
+          {session.answers.role?.value === "helper" ? (
+            <span className="helper-pill">{pack.ui.helper}</span>
+          ) : null}
+        </div>
+
+        <div className="murmur-topbar-actions">
+          {isSpeaking && !muted ? (
+            <span className="speaking-pill" aria-live="polite">
+              <Volume2 aria-hidden="true" />
+              <span>Speaking...</span>
+            </span>
+          ) : null}
+
+          <Button
+            type="button"
+            variant="ghost"
+            size="sm"
+            className="topbar-btn"
+            onClick={() => {
+              if (!muted) {
+                stopSpeaking();
+                setIsSpeaking(false);
+              }
+              setMuted((m) => !m);
+            }}
+            aria-label={muted ? "Unmute voice" : "Mute voice"}
+          >
+            {muted ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+          </Button>
+
+          {phase !== "language" && phase !== "urgent" && phase !== "handover" ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="topbar-btn"
+              onClick={handleSomeoneElseSpeaking}
+            >
+              <Users aria-hidden="true" />
+              <span>{pack.ui.helper}</span>
+            </Button>
+          ) : null}
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="topbar-btn"
+            onClick={() => setLanguagePickerOpen((prev) => !prev)}
+            aria-label={pack.ui.language}
+          >
+            <Languages aria-hidden="true" />
+            <span>{pack.native}</span>
+          </Button>
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="topbar-btn doctor-switch-btn"
+            onClick={onOpenDoctor}
+          >
+            <Stethoscope aria-hidden="true" />
+            <span>{pack.ui.doctor}</span>
+            {session.redFlags.length > 0 ? (
+              <span className="red-badge" aria-label="Urgent alert">
+                {session.redFlags.length}
+              </span>
+            ) : null}
+          </Button>
+        </div>
+      </header>
+
+      {activeWalkthrough ? (
+        <div className="walkthrough-bar">
+          <div className="walkthrough-info">
+            <Sparkles aria-hidden="true" />
+            <span>
+              <strong>Interactive Demo:</strong>{" "}
+              {DEMO_SCENARIOS.find((d) => d.id === activeWalkthrough.demoId)?.title}
+            </span>
+          </div>
+          <div className="walkthrough-actions">
+            <Button
+              type="button"
+              size="sm"
+              className="walkthrough-next-btn"
+              onClick={advanceWalkthrough}
+            >
+              <Play aria-hidden="true" />
+              <span>Next demo step</span>
+            </Button>
+            <Button type="button" size="sm" variant="ghost" onClick={handleReset}>
+              Exit
+            </Button>
+          </div>
+        </div>
+      ) : null}
+
+      {languagePickerOpen ? (
+        <section className="language-drawer" aria-label={pack.ui.chooseLanguage}>
+          <div className="language-drawer-head">
+            <h2>{pack.ui.chooseLanguage}</h2>
+            <Button variant="ghost" size="sm" onClick={() => setLanguagePickerOpen(false)}>
+              ✕
+            </Button>
+          </div>
+          <div className="language-grid">
+            {LANGUAGE_PACKS.map((lang) => (
+              <Button
+                key={lang.code}
+                type="button"
+                variant={lang.code === pack.code ? "default" : "outline"}
+                className="language-tile"
+                onClick={() => handleSelectLanguage(lang.code)}
+              >
+                <span className="lang-native">{lang.native}</span>
+                <span className="lang-english">{lang.name}</span>
+              </Button>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      <main className="murmur-main">
+        <div className="progress-track" aria-hidden="true">
+          <div className="progress-fill" style={{ width: `${progressPercent}%` }} />
+        </div>
+
+        {phase === "language" ? (
+          <div className="intake-card">
+            <div className="step-meta">
+              <div className="qr-entry-pill">
+                <span>QR Waiting Room Check-in · 11 Languages</span>
+              </div>
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => say(`${pack.ui.chooseLanguage}. ${pack.ui.sayLanguage}`)}
+              >
+                <Volume2 aria-hidden="true" />
+                <span>{pack.ui.listen}</span>
+              </Button>
+            </div>
+            <p className="eyebrow">{pack.ui.chooseLanguage}</p>
+            <h1 className="patient-prompt">{pack.ui.sayLanguage}</h1>
+
+            <div className="mic-stage">
+              <button
+                type="button"
+                className={`mic-hero-btn ${listening ? "mic-hero-active" : ""}`}
+                onClick={listening ? stopMic : startMic}
+                aria-label={pack.ui.sayLanguage}
+              >
+                {listening ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
+              </button>
+              {listening ? (
+                <div className="waveform" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                  <span />
+                </div>
+              ) : null}
+              <p className="mic-hint">
+                {speechAvailable ? pack.ui.tapOrSpeak : pack.ui.voiceUnavailable}
+              </p>
+              {caption ? (
+                <div className="live-caption" aria-live="polite">
+                  <span>{pack.ui.heard}:</span> <strong>{caption}</strong>
+                </div>
+              ) : null}
+              <div className="voice-sample-row">
+                <span className="sample-label">Try voice sample:</span>
+                {sampleChips.map((sample) => (
+                  <button
+                    key={sample}
+                    type="button"
+                    className="sample-chip"
+                    onClick={() => handleVoiceTranscript(sample, 0.94)}
+                  >
+                    “{sample}”
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="language-grid">
+              {LANGUAGE_PACKS.map((lang) => (
+                <Button
+                  key={lang.code}
+                  type="button"
+                  variant="outline"
+                  className="language-tile"
+                  onClick={() => handleSelectLanguage(lang.code)}
+                >
+                  <span className="lang-native">{lang.native}</span>
+                  <span className="lang-english">{lang.name}</span>
+                </Button>
+              ))}
+            </div>
+
+            <div className="dialect-box">
+              <Button
+                type="button"
+                variant="outline"
+                className="murmur-option-btn"
+                onClick={() => setShowDialectBox((v) => !v)}
+              >
+                <Globe aria-hidden="true" />
+                <span>Other language / Dialect (Pictogram mode)</span>
+              </Button>
+
+              {showDialectBox ? (
+                <div className="dialect-form">
+                  <Input
+                    value={dialectInput}
+                    onChange={(e) => setDialectInput(e.target.value)}
+                    placeholder="Type language or dialect name (e.g. Bhojpuri, Tulu)"
+                    className="murmur-text-input"
+                  />
+                  <Button
+                    type="button"
+                    className="murmur-primary-btn"
+                    onClick={() => {
+                      setPictogramMode(true);
+                      onUpdateSession({
+                        ...session,
+                        interpreterNeeded: true,
+                        unsupportedDialectName: dialectInput.trim() || "Unspecified dialect",
+                      });
+                      setPhase("question");
+                      setStepIndex(0);
+                    }}
+                  >
+                    Continue in Pictogram Mode
+                  </Button>
+                </div>
+              ) : null}
+            </div>
+
+            <section className="demo-strip" aria-label={pack.ui.demo}>
+              <h2>{pack.ui.demo}</h2>
+              <div className="demo-cards">
+                {DEMO_SCENARIOS.map((demo) => (
+                  <div
+                    key={demo.id}
+                    className={`demo-card ${demo.urgent ? "demo-card-urgent" : ""}`}
+                  >
+                    <div className="demo-card-title">{demo.title}</div>
+                    <div className="demo-card-note">{demo.journeyNote}</div>
+                    <div className="demo-card-actions">
+                      <Button
+                        type="button"
+                        size="sm"
+                        className="demo-play-btn"
+                        onClick={() => startWalkthrough(demo.id)}
+                      >
+                        <Play aria-hidden="true" />
+                        <span>Play journey</span>
+                      </Button>
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() => onLoadDemo(demo.id)}
+                      >
+                        <span>Doctor view</span>
+                      </Button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        ) : null}
+
+        {phase === "question" ? (
+          <div className="intake-card">
+            <div className="step-meta">
+              <span className="step-pill">
+                {getFieldIcon(currentField)}
+                <span>
+                  {stepIndex + 1} / {flowFields.length}
+                </span>
+              </span>
+              {pictogramMode ? <span className="interpreter-pill">Interpreter needed</span> : null}
+              <Button
+                type="button"
+                variant="ghost"
+                size="sm"
+                onClick={() => say(getQuestionText(currentField, pack), retryCount >= 1)}
+              >
+                <Volume2 aria-hidden="true" />
+                <span>{pack.ui.listen}</span>
+              </Button>
+            </div>
+
+            <h1 className="patient-prompt">{getQuestionText(currentField, pack)}</h1>
+
+            {retryCount === 1 ? (
+              <div className="retry-banner">Repeating slowly — please speak clearly.</div>
+            ) : null}
+            {retryCount === 2 ? (
+              <div className="retry-banner">
+                Having trouble hearing. You can tap an option below.
+              </div>
+            ) : null}
+            {retryCount >= 3 ? (
+              <div className="retry-banner retry-banner-staff">
+                <span>Still unclear.</span>
+                <Button type="button" variant="destructive" onClick={handleMarkNeedsStaff}>
+                  <PhoneCall aria-hidden="true" />
+                  <span>{pack.ui.callStaff}</span>
+                </Button>
+              </div>
+            ) : null}
+
+            {!pictogramMode ? (
+              <div className="mic-stage">
+                <button
+                  type="button"
+                  className={`mic-hero-btn ${listening ? "mic-hero-active" : ""}`}
+                  onClick={listening ? stopMic : startMic}
+                  aria-label={getQuestionText(currentField, pack)}
+                >
+                  {listening ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
+                </button>
+                {listening ? (
+                  <>
+                    <div className="waveform" aria-hidden="true">
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                      <span />
+                    </div>
+                    <div className="listening-timers">
+                      <span>Listening ({silenceLeft}s silence check)</span>
+                      {currentField === "complaint" ? (
+                        <span className="q1-timer">{q1SecondsLeft}s max</span>
+                      ) : null}
+                    </div>
+                  </>
+                ) : null}
+                <p className="mic-hint">
+                  {speechAvailable ? pack.ui.tapOrSpeak : pack.ui.voiceUnavailable}
+                </p>
+                {caption ? (
+                  <div className="live-caption" aria-live="polite">
+                    <span>{pack.ui.heard}:</span> <strong>{caption}</strong>
+                  </div>
+                ) : null}
+                {sampleChips.length > 0 ? (
+                  <div className="voice-sample-row">
+                    <span className="sample-label">Try voice sample:</span>
+                    {sampleChips.map((sample) => (
+                      <button
+                        key={sample}
+                        type="button"
+                        className="sample-chip"
+                        onClick={() => handleVoiceTranscript(sample, 0.92)}
+                      >
+                        “{sample}”
+                      </button>
+                    ))}
+                  </div>
+                ) : null}
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="noise-sim-btn"
+                  onClick={() => handleLowConfidence()}
+                >
+                  Simulate noisy room (retry {retryCount}/3)
+                </Button>
+              </div>
+            ) : null}
+
+            {/* Question-specific inputs */}
+            {currentField === "complaint" ? (
+              <div className="free-speech-fallback">
+                <Input
+                  value={freeText}
+                  onChange={(e) => setFreeText(e.target.value)}
+                  placeholder={pack.ui.tapOrSpeak}
+                  className="murmur-text-input"
+                />
+                <Button
+                  type="button"
+                  className="murmur-primary-btn"
+                  disabled={!freeText.trim()}
+                  onClick={() => stageForConfirmation("complaint", freeText.trim(), 0.95)}
+                >
+                  {pack.ui.continue}
+                </Button>
+              </div>
+            ) : null}
+
+            {currentField === "location" ? (
+              <BodyMap
+                pack={pack}
+                selected={
+                  typeof session.answers.location?.value === "string"
+                    ? session.answers.location.value
+                    : undefined
+                }
+                onSelect={(key) => stageForConfirmation("location", key, 1)}
+              />
+            ) : null}
+
+            {currentField === "clarification" && clarifyTerm ? (
+              <div className="option-grid">
+                {(pack.options.clarity[clarifyTerm] ?? []).map((choice, idx) => (
+                  <Button
+                    key={choice}
+                    type="button"
+                    variant="outline"
+                    className="murmur-option-btn"
+                    onClick={() =>
+                      stageForConfirmation(
+                        "clarification",
+                        String(idx),
+                        1,
+                        clarificationConcept(clarifyTerm, idx),
+                      )
+                    }
+                  >
+                    {choice}
+                  </Button>
+                ))}
+              </div>
+            ) : null}
+
+            {currentField === "symptoms" ? (
+              <div className="symptoms-step">
+                <div className="option-grid">
+                  {pack.options.urgent.map((opt) => {
+                    const active = selectedSymptoms.includes(opt.key);
+                    return (
+                      <Button
+                        key={opt.key}
+                        type="button"
+                        variant={active ? "destructive" : "outline"}
+                        className="murmur-option-btn"
+                        aria-pressed={active}
+                        onClick={() =>
+                          setSelectedSymptoms((prev) =>
+                            prev.includes(opt.key)
+                              ? prev.filter((k) => k !== opt.key)
+                              : [...prev, opt.key],
+                          )
+                        }
+                      >
+                        {opt.label}
+                      </Button>
+                    );
+                  })}
+                </div>
+                <div className="action-row">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="murmur-option-btn"
+                    onClick={() => stageForConfirmation("symptoms", [], 1)}
+                  >
+                    {pack.ui.none}
+                  </Button>
+                  <Button
+                    type="button"
+                    className="murmur-primary-btn"
+                    onClick={() => stageForConfirmation("symptoms", selectedSymptoms, 1)}
+                  >
+                    {pack.ui.continue}
+                  </Button>
+                </div>
+              </div>
+            ) : null}
+
+            {currentField === "medicines" || currentField === "conditions" ? (
+              <div className="free-speech-fallback">
+                <Input
+                  value={freeText}
+                  onChange={(e) => setFreeText(e.target.value)}
+                  placeholder={pack.ui.tapOrSpeak}
+                  className="murmur-text-input"
+                />
+                <div className="option-grid">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="murmur-option-btn"
+                    onClick={() => stageForConfirmation(currentField, "none", 1)}
+                  >
+                    {pack.ui.none}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    className="murmur-option-btn"
+                    onClick={() => stageForConfirmation(currentField, "unknown", 0.5)}
+                  >
+                    {pack.ui.notSure}
+                  </Button>
+                </div>
+                <Button
+                  type="button"
+                  className="murmur-primary-btn"
+                  disabled={!freeText.trim()}
+                  onClick={() => {
+                    if (currentField === "medicines") {
+                      const med = matchMedicineName(freeText.trim());
+                      stageForConfirmation(
+                        "medicines",
+                        med.matchedName,
+                        med.confidence,
+                        ["MEDICINE_REPORTED"],
+                        med.soundAlike ? med.matchedName : undefined,
+                      );
+                    } else {
+                      stageForConfirmation("conditions", freeText.trim(), 0.95, [
+                        "CONDITION_REPORTED",
+                      ]);
+                    }
+                  }}
+                >
+                  {pack.ui.continue}
+                </Button>
+              </div>
+            ) : null}
+
+            {(currentField === "role" ||
+              currentField === "age" ||
+              currentField === "sex" ||
+              currentField === "duration" ||
+              currentField === "severity" ||
+              currentField === "allergies" ||
+              currentField === "pregnancy") &&
+            (!showTapFallback || showTapFallback) ? (
+              <div className="option-grid">
+                {Object.entries(
+                  currentField === "pregnancy"
+                    ? pack.options.yesNo
+                    : (pack.options[currentField] as Record<string, string>),
+                ).map(([key, label]) => (
+                  <Button
+                    key={key}
+                    type="button"
+                    variant="outline"
+                    className="murmur-option-btn"
+                    onClick={() => stageForConfirmation(currentField, key, 1)}
+                  >
+                    {label}
+                  </Button>
+                ))}
+              </div>
+            ) : null}
+
+            <div className="skip-row">
+              <Button type="button" variant="ghost" onClick={handleMarkNeedsStaff}>
+                {pack.ui.skip}
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
+        {phase === "confirm" && pendingConfirm ? (
+          <div className="intake-card confirm-card">
+            <p className="eyebrow">{pack.ui.heard}</p>
+            <h1 className="patient-prompt">{pendingConfirm.displayLabel}</h1>
+            {pendingConfirm.soundAlikeMed ? (
+              <p className="retry-banner">
+                Sound-alike medicine flagged for staff review: {pendingConfirm.soundAlikeMed}
+              </p>
+            ) : null}
+            <p className="confirm-sub">{pack.ui.correct}?</p>
+
+            <div className="voice-sample-row">
+              <span className="sample-label">Say or tap:</span>
+              {sampleChips.map((sample) => (
+                <button
+                  key={sample}
+                  type="button"
+                  className="sample-chip"
+                  onClick={() => handleVoiceTranscript(sample, 0.95)}
+                >
+                  “{sample}”
+                </button>
+              ))}
+            </div>
+
+            <div className="action-row">
+              <Button
+                type="button"
+                className="murmur-primary-btn"
+                onClick={() =>
+                  commitAnswer(
+                    pendingConfirm.field,
+                    pendingConfirm.answer,
+                    pendingConfirm.soundAlikeMed,
+                    pendingConfirm.extraClarifyTerm,
+                  )
+                }
+              >
+                <Check aria-hidden="true" />
+                <span>{pack.ui.correct}</span>
+              </Button>
+
+              <Button
+                type="button"
+                variant="outline"
+                className="murmur-option-btn"
+                onClick={() => {
+                  setPendingConfirm(undefined);
+                  setPhase("question");
+                }}
+              >
+                <RotateCcw aria-hidden="true" />
+                <span>{pack.ui.change}</span>
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
+        {phase === "readback" ? (
+          <div className="intake-card">
+            <div className="step-meta">
+              <span className="eyebrow">{pack.ui.readBack}</span>
+              <Button type="button" variant="ghost" size="sm" onClick={() => say(pack.ui.readBack)}>
+                <Volume2 aria-hidden="true" />
+                <span>{pack.ui.listen}</span>
+              </Button>
+            </div>
+
+            <h1 className="patient-prompt">{pack.ui.summary}</h1>
+
+            <div className="readback-list">
+              {flowFields.map((field, idx) => {
+                const label = answerLabel(field, session.answers[field], pack);
+                return (
+                  <button
+                    key={field}
+                    type="button"
+                    className="readback-row"
+                    onClick={() => {
+                      setEditingFromReadback(true);
+                      setStepIndex(idx);
+                      setPhase("question");
+                    }}
+                  >
+                    <span className="readback-q">{pack.questions[field]}</span>
+                    <span className="readback-a">
+                      {label || pack.ui.unclear} · <em>{pack.ui.change}</em>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+
+            <Button
+              type="button"
+              className="murmur-primary-btn"
+              onClick={() => setPhase("handover")}
+            >
+              <Check aria-hidden="true" />
+              <span>
+                {pack.ui.correct} · {pack.ui.handover}
+              </span>
+            </Button>
+          </div>
+        ) : null}
+
+        {phase === "handover" ? (
+          <div className="intake-card handover-card">
+            <CheckCircle2 className="handover-icon" aria-hidden="true" />
+            <h1 className="patient-prompt">{pack.ui.staffHasDetails}</h1>
+            <div className="action-row">
+              <Button type="button" className="murmur-primary-btn" onClick={onOpenDoctor}>
+                <Stethoscope aria-hidden="true" />
+                <span>{pack.ui.doctor}</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="murmur-option-btn"
+                onClick={handleReset}
+              >
+                <RotateCcw aria-hidden="true" />
+                <span>New patient</span>
+              </Button>
+            </div>
+          </div>
+        ) : null}
+
+        {phase === "urgent" ? (
+          <div className="intake-card urgent-card" role="alert">
+            <AlertTriangle className="urgent-icon" aria-hidden="true" />
+            <h1 className="patient-prompt">{pack.ui.urgentNotice}</h1>
+            <div className="action-row">
+              <Button
+                type="button"
+                variant="destructive"
+                className="murmur-primary-btn"
+                onClick={onOpenDoctor}
+              >
+                <Stethoscope aria-hidden="true" />
+                <span>{pack.ui.doctor}</span>
+              </Button>
+              <Button
+                type="button"
+                variant="outline"
+                className="murmur-option-btn"
+                onClick={handleReset}
+              >
+                <RotateCcw aria-hidden="true" />
+                <span>New patient</span>
+              </Button>
+            </div>
+          </div>
+        ) : null}
+      </main>
+
+      <footer className="murmur-footer">
+        <ShieldCheck aria-hidden="true" />
+        <span>{pack.ui.noAudioSaved}</span>
+        <span aria-hidden="true">·</span>
+        <span>{pack.ui.prototypeNote}</span>
+      </footer>
+    </div>
+  );
+}
