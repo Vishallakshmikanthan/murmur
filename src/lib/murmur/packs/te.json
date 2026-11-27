@@ -1,7 +1,225 @@
 {
-  "code":"te","speechCode":"te-IN","name":"Telugu","native":"తెలుగు","direction":"ltr",
-  "ui":{"chooseLanguage":"మీ భాషను ఎంచుకోండి","sayLanguage":"మీ భాష చెప్పండి","patient":"రోగి","doctor":"వైద్యుడు","demo":"నమూనా రోగులు","tryDemo":"నమూనా తెరవండి","tapOrSpeak":"నొక్కి లేదా మాట్లాడి సమాధానం ఇవ్వండి","voiceUnavailable":"ఇక్కడ వాయిస్ అందుబాటులో లేదు. నొక్కి లేదా టైప్ చేసి సమాధానం ఇవ్వండి.","heard":"నేను విన్నది","correct":"సరైనది","change":"మార్చండి","listen":"మళ్లీ వినండి","notSure":"తెలియదు","none":"ఏమీ లేదు","skip":"ఈ ప్రశ్నను దాటవేయండి","callStaff":"సిబ్బందిని పిలవండి","continue":"కొనసాగించండి","handover":"వైద్యునికి పంపండి","patientReported":"రోగి తెలిపినది · ధృవీకరించలేదు","urgentNotice":"దయచేసి ఇప్పుడే సిబ్బంది డెస్క్‌కి వెళ్లండి. వారికి తెలియజేశాం.","summary":"రోగి సారాంశం","redFlags":"ఇప్పుడే చూడండి","unclear":"అస్పష్టం లేదా సమాధానం లేదు","originalWords":"రోగి స్వంత మాటలు","translation":"ఆంగ్ల అనువాదం","translationPending":"సిబ్బంది అనువాదం అవసరం","noAudioSaved":"ఆడియో సేవ్ చేయబడదు","prototypeNote":"నమూనా మాత్రమే · వైద్య సమీక్ష అవసరం","staffHasDetails":"వైద్యునికి మీ వివరాలు అందాయి","helper":"ఎవరో సహాయం చేస్తున్నారు","readBack":"మీ సారాంశాన్ని వినండి","language":"భాష","choose":"ఎంచుకోండి","today":"ఈ రోజు"},
-  "questions":{"role":"మీరు రోగినా, లేక రోగికి సహాయం చేస్తున్నారా?","age":"రోగి వయసు ఎంత?","sex":"రోగి లింగం ఏమిటి?","complaint":"ఏ సమస్య ఉంది? మీ మాటల్లో చెప్పండి.","location":"ఎక్కడ అనిపిస్తోంది?","duration":"ఇది ఎంతకాలంగా ఉంది?","severity":"ఇది ఎంత తీవ్రంగా ఉంది?","symptoms":"ఇవేవైనా ఇప్పుడు ఉన్నాయా? వర్తించేవన్నీ ఎంచుకోండి.","allergies":"మీకు ఏవైనా అలర్జీలు ఉన్నాయా?","medicines":"ఇప్పుడు ఏ మందులు వాడుతున్నారు?","conditions":"తెలిసిన ఆరోగ్య సమస్యలు ఏవైనా ఉన్నాయా?","pregnancy":"గర్భం ఉండే అవకాశం ఉందా?","clarification":"Gas అంటే ఎలా అనిపిస్తోంది?"},
-  "options":{"role":{"self":"నేనే రోగిని","helper":"నేను సహాయం చేస్తున్నాను"},"age":{"infant":"1 సంవత్సరం లోపు","child":"1–12 సంవత్సరాలు","teen":"13–17 సంవత్సరాలు","adult":"18–59 సంవత్సరాలు","older":"60 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ"},"sex":{"female":"స్త్రీ","male":"పురుషుడు","prefer":"చెప్పదలచుకోలేదు"},"location":{"chest":"ఛాతీ","stomach":"కడుపు","head":"తల","back":"వీపు","whole":"శరీరం అంతా","other":"మరొక చోట"},"duration":{"lessHour":"ఒక గంటలోపు","oneDay":"ఈ రోజు","severalDays":"కొన్ని రోజులు","week":"దాదాపు ఒక వారం","month":"దాదాపు ఒక నెల","long":"ఒక నెల కంటే ఎక్కువ","unknown":"తెలియదు"},"severity":{"mild":"కొద్దిగా","moderate":"మధ్యస్థంగా","strong":"ఎక్కువగా","severe":"చాలా తీవ్రంగా","unknown":"తెలియదు"},"allergies":{"none":"తెలిసిన అలర్జీలు లేవు","known":"అలర్జీ ఉంది","unsure":"తెలియదు"},"urgent":[{"key":"chestPressure","concept":"SYMPTOM_CHEST_PRESSURE","label":"ఛాతీలో బరువైన ఒత్తిడి లేదా బిగుతు"},{"key":"breathlessness","concept":"SYMPTOM_BREATHLESSNESS","label":"శ్వాస తీసుకోవడంలో ఇబ్బంది"},{"key":"fainting","concept":"SYMPTOM_FAINTING","label":"స్పృహ కోల్పోవడం లేదా అలా అనిపించడం"},{"key":"faceDroop","concept":"SYMPTOM_FACE_DROOP","label":"ముఖం ఒక వైపు వంగడం"},{"key":"slurredSpeech","concept":"SYMPTOM_SLURRED_SPEECH","label":"మాట తడబడటం"},{"key":"oneSidedWeakness","concept":"SYMPTOM_ONE_SIDED_WEAKNESS","label":"శరీరంలో ఒక వైపు బలహీనత"},{"key":"severeBleeding","concept":"SYMPTOM_SEVERE_BLEEDING","label":"ఆగని అధిక రక్తస్రావం"},{"key":"pregnancyBleeding","concept":"SYMPTOM_PREGNANCY_BLEEDING","label":"గర్భధారణ సమయంలో రక్తస్రావం"},{"key":"infantFever","concept":"SYMPTOM_HIGH_FEVER_INFANT","label":"ఒక సంవత్సరం లోపు శిశువుకు అధిక జ్వరం"},{"key":"selfHarm","concept":"SYMPTOM_SELF_HARM_TALK","label":"మిమ్మల్ని మీరు గాయపరచుకోవాలనే ఆలోచనలు"}],"clarity":{"gas":["మంట","ఉబ్బరం","ఛాతీలో బరువైన ఒత్తిడి నొప్పి"],"sugar":["రక్తంలో చక్కెర","తీపి రుచి లేదా ఆహారం","మరేదైనా"],"weakness":["శరీరం అంతా అలసట","ఒక వైపు బలహీనత","మరేదైనా"],"heat":["వేడిగా అనిపించడం","కొలిచిన జ్వరం","మంట అనిపించడం"]}},
-  "numberWords":["సున్నా","ఒకటి","రెండు","మూడు","నాలుగు","ఐదు","ఆరు","ఏడు","ఎనిమిది","తొమ్మిది","పది"],"durationUnits":["నిమిషం","గంట","రోజు","వారం","నెల"],"ambiguousTerms":{"gas":["gas","గ్యాస్"],"sugar":["sugar","షుగర్","చక్కెర"],"weakness":["weakness","బలహీనత","నీరసం"],"heat":["heat","వేడి","జ్వరం"]}
+  "code": "te",
+  "speechCode": "te-IN",
+  "name": "Telugu",
+  "native": "తెలుగు",
+  "direction": "ltr",
+  "ui": {
+    "chooseLanguage": "మీ భాషను ఎంచుకోండి",
+    "sayLanguage": "మీ భాష చెప్పండి",
+    "patient": "రోగి",
+    "doctor": "వైద్యుడు",
+    "demo": "నమూనా రోగులు",
+    "tryDemo": "నమూనా తెరవండి",
+    "tapOrSpeak": "నొక్కి లేదా మాట్లాడి సమాధానం ఇవ్వండి",
+    "voiceUnavailable": "ఇక్కడ వాయిస్ అందుబాటులో లేదు. నొక్కి లేదా టైప్ చేసి సమాధానం ఇవ్వండి.",
+    "heard": "నేను విన్నది",
+    "correct": "సరైనది",
+    "change": "మార్చండి",
+    "listen": "మళ్లీ వినండి",
+    "notSure": "తెలియదు",
+    "none": "ఏమీ లేదు",
+    "skip": "ఈ ప్రశ్నను దాటవేయండి",
+    "callStaff": "సిబ్బందిని పిలవండి",
+    "continue": "కొనసాగించండి",
+    "handover": "వైద్యునికి పంపండి",
+    "patientReported": "రోగి తెలిపినది · ధృవీకరించలేదు",
+    "urgentNotice": "దయచేసి ఇప్పుడే సిబ్బంది డెస్క్‌కి వెళ్లండి. వారికి తెలియజేశాం.",
+    "summary": "రోగి సారాంశం",
+    "redFlags": "ఇప్పుడే చూడండి",
+    "unclear": "అస్పష్టం లేదా సమాధానం లేదు",
+    "originalWords": "రోగి స్వంత మాటలు",
+    "translation": "ఆంగ్ల అనువాదం",
+    "translationPending": "సిబ్బంది అనువాదం అవసరం",
+    "noAudioSaved": "ఆడియో సేవ్ చేయబడదు",
+    "prototypeNote": "నమూనా మాత్రమే · వైద్య సమీక్ష అవసరం",
+    "staffHasDetails": "వైద్యునికి మీ వివరాలు అందాయి",
+    "helper": "ఎవరో సహాయం చేస్తున్నారు",
+    "readBack": "మీ సారాంశాన్ని వినండి",
+    "language": "భాష",
+    "choose": "ఎంచుకోండి",
+    "today": "ఈ రోజు"
+  },
+  "questions": {
+    "role": "మీరు రోగినా, లేక రోగికి సహాయం చేస్తున్నారా?",
+    "age": "రోగి వయసు ఎంత?",
+    "sex": "రోగి లింగం ఏమిటి?",
+    "complaint": "ఏ సమస్య ఉంది? మీ మాటల్లో చెప్పండి.",
+    "location": "ఎక్కడ అనిపిస్తోంది?",
+    "duration": "ఇది ఎంతకాలంగా ఉంది?",
+    "severity": "ఇది ఎంత తీవ్రంగా ఉంది?",
+    "symptoms": "ఇవేవైనా ఇప్పుడు ఉన్నాయా? వర్తించేవన్నీ ఎంచుకోండి.",
+    "allergies": "మీకు ఏవైనా అలర్జీలు ఉన్నాయా?",
+    "medicines": "ఇప్పుడు ఏ మందులు వాడుతున్నారు?",
+    "conditions": "తెలిసిన ఆరోగ్య సమస్యలు ఏవైనా ఉన్నాయా?",
+    "pregnancy": "గర్భం ఉండే అవకాశం ఉందా?",
+    "clarification": "Gas అంటే ఎలా అనిపిస్తోంది?"
+  },
+  "options": {
+    "role": {
+      "self": "నేనే రోగిని",
+      "helper": "నేను సహాయం చేస్తున్నాను"
+    },
+    "age": {
+      "infant": "1 సంవత్సరం లోపు",
+      "child": "1–12 సంవత్సరాలు",
+      "teen": "13–17 సంవత్సరాలు",
+      "adult": "18–59 సంవత్సరాలు",
+      "older": "60 సంవత్సరాలు లేదా అంతకంటే ఎక్కువ"
+    },
+    "sex": {
+      "female": "స్త్రీ",
+      "male": "పురుషుడు",
+      "prefer": "చెప్పదలచుకోలేదు"
+    },
+    "location": {
+      "chest": "ఛాతీ",
+      "stomach": "కడుపు",
+      "head": "తల",
+      "back": "వీపు",
+      "whole": "శరీరం అంతా",
+      "other": "మరొక చోట"
+    },
+    "duration": {
+      "lessHour": "ఒక గంటలోపు",
+      "oneDay": "ఈ రోజు",
+      "severalDays": "కొన్ని రోజులు",
+      "week": "దాదాపు ఒక వారం",
+      "month": "దాదాపు ఒక నెల",
+      "long": "ఒక నెల కంటే ఎక్కువ",
+      "unknown": "తెలియదు"
+    },
+    "severity": {
+      "mild": "కొద్దిగా",
+      "moderate": "మధ్యస్థంగా",
+      "strong": "ఎక్కువగా",
+      "severe": "చాలా తీవ్రంగా",
+      "unknown": "తెలియదు"
+    },
+    "allergies": {
+      "none": "తెలిసిన అలర్జీలు లేవు",
+      "known": "అలర్జీ ఉంది",
+      "unsure": "తెలియదు"
+    },
+    "urgent": [
+      {
+        "key": "chestPressure",
+        "concept": "SYMPTOM_CHEST_PRESSURE",
+        "label": "ఛాతీలో బరువైన ఒత్తిడి లేదా బిగుతు"
+      },
+      {
+        "key": "breathlessness",
+        "concept": "SYMPTOM_BREATHLESSNESS",
+        "label": "శ్వాస తీసుకోవడంలో ఇబ్బంది"
+      },
+      {
+        "key": "fainting",
+        "concept": "SYMPTOM_FAINTING",
+        "label": "స్పృహ కోల్పోవడం లేదా అలా అనిపించడం"
+      },
+      {
+        "key": "faceDroop",
+        "concept": "SYMPTOM_FACE_DROOP",
+        "label": "ముఖం ఒక వైపు వంగడం"
+      },
+      {
+        "key": "slurredSpeech",
+        "concept": "SYMPTOM_SLURRED_SPEECH",
+        "label": "మాట తడబడటం"
+      },
+      {
+        "key": "oneSidedWeakness",
+        "concept": "SYMPTOM_ONE_SIDED_WEAKNESS",
+        "label": "శరీరంలో ఒక వైపు బలహీనత"
+      },
+      {
+        "key": "severeBleeding",
+        "concept": "SYMPTOM_SEVERE_BLEEDING",
+        "label": "ఆగని అధిక రక్తస్రావం"
+      },
+      {
+        "key": "pregnancyBleeding",
+        "concept": "SYMPTOM_PREGNANCY_BLEEDING",
+        "label": "గర్భధారణ సమయంలో రక్తస్రావం"
+      },
+      {
+        "key": "infantFever",
+        "concept": "SYMPTOM_HIGH_FEVER_INFANT",
+        "label": "ఒక సంవత్సరం లోపు శిశువుకు అధిక జ్వరం"
+      },
+      {
+        "key": "selfHarm",
+        "concept": "SYMPTOM_SELF_HARM_TALK",
+        "label": "మిమ్మల్ని మీరు గాయపరచుకోవాలనే ఆలోచనలు"
+      }
+    ],
+    "clarity": {
+      "gas": [
+        "మంట",
+        "ఉబ్బరం",
+        "ఛాతీలో బరువైన ఒత్తిడి నొప్పి"
+      ],
+      "sugar": [
+        "రక్తంలో చక్కెర",
+        "తీపి రుచి లేదా ఆహారం",
+        "మరేదైనా"
+      ],
+      "weakness": [
+        "శరీరం అంతా అలసట",
+        "ఒక వైపు బలహీనత",
+        "మరేదైనా"
+      ],
+      "heat": [
+        "వేడిగా అనిపించడం",
+        "కొలిచిన జ్వరం",
+        "మంట అనిపించడం"
+      ]
+    },
+    "yesNo": {
+      "yes": "అవును",
+      "no": "కాదు",
+      "unknown": "తెలియదు"
+    }
+  },
+  "numberWords": [
+    "సున్నా",
+    "ఒకటి",
+    "రెండు",
+    "మూడు",
+    "నాలుగు",
+    "ఐదు",
+    "ఆరు",
+    "ఏడు",
+    "ఎనిమిది",
+    "తొమ్మిది",
+    "పది"
+  ],
+  "durationUnits": [
+    "నిమిషం",
+    "గంట",
+    "రోజు",
+    "వారం",
+    "నెల"
+  ],
+  "ambiguousTerms": {
+    "gas": [
+      "gas",
+      "గ్యాస్"
+    ],
+    "sugar": [
+      "sugar",
+      "షుగర్",
+      "చక్కెర"
+    ],
+    "weakness": [
+      "weakness",
+      "బలహీనత",
+      "నీరసం"
+    ],
+    "heat": [
+      "heat",
+      "వేడి",
+      "జ్వరం"
+    ]
+  }
 }

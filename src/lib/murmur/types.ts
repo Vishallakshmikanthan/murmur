@@ -35,6 +35,7 @@ export type LanguagePack = {
     duration: Record<string, string>;
     severity: Record<string, string>;
     allergies: Record<string, string>;
+    yesNo: Record<string, string>;
     urgent: UrgentOption[];
     clarity: Record<string, string[]>;
   };
@@ -46,6 +47,7 @@ export type LanguagePack = {
 export type IntakeAnswer = {
   value: string | string[];
   codes: string[];
+  context?: string;
   needsStaff?: boolean;
   confidence?: number;
   corrected?: boolean;

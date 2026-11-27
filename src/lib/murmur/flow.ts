@@ -122,7 +122,7 @@ export function answerLabel(
     }
     return answer.value.join(", ");
   }
-  const optionList = pack.options[field as keyof LanguagePack["options"]];
+  const optionList = field === "pregnancy" ? pack.options.yesNo : pack.options[field as keyof LanguagePack["options"]];
   if (optionList && !Array.isArray(optionList) && answer.value in optionList) {
     return optionList[answer.value] as string;
   }
@@ -131,6 +131,11 @@ export function answerLabel(
   }
   if (answer.value === "none") return pack.ui.none;
   if (answer.value === "unknown") return pack.ui.notSure;
+  if (field === "clarification" && answer.context) {
+    const index = Number(answer.value);
+    const choices = pack.options.clarity[answer.context];
+    if (Number.isInteger(index) && choices?.[index]) return choices[index];
+  }
   return answer.value;
 }
 

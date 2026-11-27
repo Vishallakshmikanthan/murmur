@@ -1,7 +1,225 @@
 {
-  "code":"kn","speechCode":"kn-IN","name":"Kannada","native":"ಕನ್ನಡ","direction":"ltr",
-  "ui":{"chooseLanguage":"ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ","sayLanguage":"ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಹೇಳಿ","patient":"ರೋಗಿ","doctor":"ವೈದ್ಯರು","demo":"ಮಾದರಿ ರೋಗಿಗಳು","tryDemo":"ಮಾದರಿ ತೆರೆಯಿರಿ","tapOrSpeak":"ಒತ್ತಿ ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಿ","voiceUnavailable":"ಇಲ್ಲಿ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ. ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಿ.","heard":"ನಾನು ಕೇಳಿದ್ದು","correct":"ಸರಿ","change":"ಬದಲಿಸಿ","listen":"ಮತ್ತೆ ಕೇಳಿ","notSure":"ತಿಳಿದಿಲ್ಲ","none":"ಏನೂ ಇಲ್ಲ","skip":"ಈ ಪ್ರಶ್ನೆ ಬಿಡಿ","callStaff":"ಸಿಬ್ಬಂದಿಯನ್ನು ಕರೆಸಿ","continue":"ಮುಂದುವರಿಸಿ","handover":"ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಿ","patientReported":"ರೋಗಿ ತಿಳಿಸಿದ್ದು · ಪರಿಶೀಲಿಸಿಲ್ಲ","urgentNotice":"ದಯವಿಟ್ಟು ಈಗಲೇ ಸಿಬ್ಬಂದಿ ಮೇಜಿಗೆ ಹೋಗಿ. ಅವರಿಗೆ ತಿಳಿಸಿದ್ದೇವೆ.","summary":"ರೋಗಿಯ ಸಾರಾಂಶ","redFlags":"ಈಗ ಪರಿಶೀಲಿಸಿ","unclear":"ಸ್ಪಷ್ಟವಿಲ್ಲ ಅಥವಾ ಉತ್ತರಿಸಿಲ್ಲ","originalWords":"ರೋಗಿಯ ಸ್ವಂತ ಮಾತುಗಳು","translation":"ಇಂಗ್ಲಿಷ್ ಅನುವಾದ","translationPending":"ಸಿಬ್ಬಂದಿ ಅನುವಾದ ಅಗತ್ಯ","noAudioSaved":"ಧ್ವನಿ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ","prototypeNote":"ಮಾದರಿ ಮಾತ್ರ · ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ ಅಗತ್ಯ","staffHasDetails":"ವೈದ್ಯರಿಗೆ ನಿಮ್ಮ ವಿವರಗಳು ಬಂದಿವೆ","helper":"ಯಾರೋ ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದಾರೆ","readBack":"ನಿಮ್ಮ ಸಾರಾಂಶವನ್ನು ಕೇಳಿ","language":"ಭಾಷೆ","choose":"ಆಯ್ಕೆಮಾಡಿ","today":"ಇಂದು"},
-  "questions":{"role":"ನೀವು ರೋಗಿಯೇ ಅಥವಾ ರೋಗಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದೀರಾ?","age":"ರೋಗಿಯ ವಯಸ್ಸಿನ ಗುಂಪು ಯಾವುದು?","sex":"ರೋಗಿಯ ಲಿಂಗ ಯಾವುದು?","complaint":"ಏನು ತೊಂದರೆ? ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ.","location":"ಎಲ್ಲಿ ಅನುಭವವಾಗುತ್ತದೆ?","duration":"ಇದು ಎಷ್ಟು ಕಾಲದಿಂದ ಇದೆ?","severity":"ಇದು ಎಷ್ಟು ತೀವ್ರವಾಗಿದೆ?","symptoms":"ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಈಗ ಇದೆಯೇ? ಅನ್ವಯಿಸುವುದನ್ನು ಆಯ್ಕೆಮಾಡಿ.","allergies":"ನಿಮಗೆ ಯಾವುದಾದರೂ ಅಲರ್ಜಿ ಇದೆಯೇ?","medicines":"ಈಗ ಯಾವ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತೀರಿ?","conditions":"ತಿಳಿದ ಆರೋಗ್ಯ ಸಮಸ್ಯೆಗಳಿವೆಯೇ?","pregnancy":"ಗರ್ಭಿಣಿಯಾಗಿರುವ ಸಾಧ್ಯತೆ ಇದೆಯೇ?","clarification":"Gas ಎಂದರೆ ಹೇಗೆ ಅನಿಸುತ್ತದೆ?"},
-  "options":{"role":{"self":"ನಾನೇ ರೋಗಿ","helper":"ನಾನು ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದೇನೆ"},"age":{"infant":"1 ವರ್ಷದೊಳಗೆ","child":"1–12 ವರ್ಷ","teen":"13–17 ವರ್ಷ","adult":"18–59 ವರ್ಷ","older":"60 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು"},"sex":{"female":"ಮಹಿಳೆ","male":"ಪುರುಷ","prefer":"ಹೇಳಲು ಇಷ್ಟವಿಲ್ಲ"},"location":{"chest":"ಎದೆ","stomach":"ಹೊಟ್ಟೆ","head":"ತಲೆ","back":"ಬೆನ್ನು","whole":"ದೇಹದಾದ್ಯಂತ","other":"ಬೇರೆ ಸ್ಥಳ"},"duration":{"lessHour":"ಒಂದು ಗಂಟೆಯೊಳಗೆ","oneDay":"ಇಂದು","severalDays":"ಕೆಲವು ದಿನಗಳು","week":"ಸುಮಾರು ಒಂದು ವಾರ","month":"ಸುಮಾರು ಒಂದು ತಿಂಗಳು","long":"ಒಂದು ತಿಂಗಳಿಗಿಂತ ಹೆಚ್ಚು","unknown":"ತಿಳಿದಿಲ್ಲ"},"severity":{"mild":"ಸ್ವಲ್ಪ","moderate":"ಮಧ್ಯಮ","strong":"ಹೆಚ್ಚು","severe":"ತುಂಬಾ ಹೆಚ್ಚು","unknown":"ತಿಳಿದಿಲ್ಲ"},"allergies":{"none":"ತಿಳಿದ ಅಲರ್ಜಿ ಇಲ್ಲ","known":"ಅಲರ್ಜಿ ಇದೆ","unsure":"ತಿಳಿದಿಲ್ಲ"},"urgent":[{"key":"chestPressure","concept":"SYMPTOM_CHEST_PRESSURE","label":"ಎದೆಯಲ್ಲಿ ಭಾರವಾದ ಒತ್ತಡ ಅಥವಾ ಬಿಗಿತ"},{"key":"breathlessness","concept":"SYMPTOM_BREATHLESSNESS","label":"ಉಸಿರಾಡಲು ತೊಂದರೆ"},{"key":"fainting","concept":"SYMPTOM_FAINTING","label":"ಮೂರ್ಛೆ ಅಥವಾ ಮೂರ್ಛೆ ಬರುವಂತಾಗುವುದು"},{"key":"faceDroop","concept":"SYMPTOM_FACE_DROOP","label":"ಮುಖ ಒಂದು ಕಡೆ ವಾಲುವುದು"},{"key":"slurredSpeech","concept":"SYMPTOM_SLURRED_SPEECH","label":"ಮಾತು ತೊದಲುವುದು"},{"key":"oneSidedWeakness","concept":"SYMPTOM_ONE_SIDED_WEAKNESS","label":"ದೇಹದ ಒಂದು ಭಾಗದಲ್ಲಿ ಬಲಹೀನತೆ"},{"key":"severeBleeding","concept":"SYMPTOM_SEVERE_BLEEDING","label":"ನಿಲ್ಲದ ಭಾರೀ ರಕ್ತಸ್ರಾವ"},{"key":"pregnancyBleeding","concept":"SYMPTOM_PREGNANCY_BLEEDING","label":"ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ರಕ್ತಸ್ರಾವ"},{"key":"infantFever","concept":"SYMPTOM_HIGH_FEVER_INFANT","label":"ಒಂದು ವರ್ಷದೊಳಗಿನ ಮಗುವಿಗೆ ಹೆಚ್ಚು ಜ್ವರ"},{"key":"selfHarm","concept":"SYMPTOM_SELF_HARM_TALK","label":"ನಿಮಗೆ ನೀವೇ ಹಾನಿ ಮಾಡುವ ಆಲೋಚನೆಗಳು"}],"clarity":{"gas":["ಉರಿ","ಹೊಟ್ಟೆ ಉಬ್ಬರ","ಎದೆಯಲ್ಲಿ ಭಾರವಾದ ಒತ್ತಡದ ನೋವು"],"sugar":["ರಕ್ತದ ಸಕ್ಕರೆ","ಸಿಹಿ ರುಚಿ ಅಥವಾ ಆಹಾರ","ಬೇರೆ ಯಾವುದಾದರೂ"],"weakness":["ದೇಹದಾದ್ಯಂತ ದಣಿವು","ಒಂದು ಭಾಗದಲ್ಲಿ ಬಲಹೀನತೆ","ಬೇರೆ ಯಾವುದಾದರೂ"],"heat":["ಬಿಸಿಯಾಗಿರುವ ಅನುಭವ","ಅಳತೆಯ ಜ್ವರ","ಉರಿಯುವ ಅನುಭವ"]}},
-  "numberWords":["ಸೊನ್ನೆ","ಒಂದು","ಎರಡು","ಮೂರು","ನಾಲ್ಕು","ಐದು","ಆರು","ಏಳು","ಎಂಟು","ಒಂಬತ್ತು","ಹತ್ತು"],"durationUnits":["ನಿಮಿಷ","ಗಂಟೆ","ದಿನ","ವಾರ","ತಿಂಗಳು"],"ambiguousTerms":{"gas":["gas","ಗ್ಯಾಸ್"],"sugar":["sugar","ಶುಗರ್","ಸಕ್ಕರೆ"],"weakness":["weakness","ಬಲಹೀನತೆ","ನಿಶ್ಶಕ್ತಿ"],"heat":["heat","ಬಿಸಿ","ಜ್ವರ"]}
+  "code": "kn",
+  "speechCode": "kn-IN",
+  "name": "Kannada",
+  "native": "ಕನ್ನಡ",
+  "direction": "ltr",
+  "ui": {
+    "chooseLanguage": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ",
+    "sayLanguage": "ನಿಮ್ಮ ಭಾಷೆಯನ್ನು ಹೇಳಿ",
+    "patient": "ರೋಗಿ",
+    "doctor": "ವೈದ್ಯರು",
+    "demo": "ಮಾದರಿ ರೋಗಿಗಳು",
+    "tryDemo": "ಮಾದರಿ ತೆರೆಯಿರಿ",
+    "tapOrSpeak": "ಒತ್ತಿ ಅಥವಾ ಮಾತನಾಡಿ ಉತ್ತರಿಸಿ",
+    "voiceUnavailable": "ಇಲ್ಲಿ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ. ಒತ್ತಿ ಅಥವಾ ಟೈಪ್ ಮಾಡಿ ಉತ್ತರಿಸಿ.",
+    "heard": "ನಾನು ಕೇಳಿದ್ದು",
+    "correct": "ಸರಿ",
+    "change": "ಬದಲಿಸಿ",
+    "listen": "ಮತ್ತೆ ಕೇಳಿ",
+    "notSure": "ತಿಳಿದಿಲ್ಲ",
+    "none": "ಏನೂ ಇಲ್ಲ",
+    "skip": "ಈ ಪ್ರಶ್ನೆ ಬಿಡಿ",
+    "callStaff": "ಸಿಬ್ಬಂದಿಯನ್ನು ಕರೆಸಿ",
+    "continue": "ಮುಂದುವರಿಸಿ",
+    "handover": "ವೈದ್ಯರಿಗೆ ಕಳುಹಿಸಿ",
+    "patientReported": "ರೋಗಿ ತಿಳಿಸಿದ್ದು · ಪರಿಶೀಲಿಸಿಲ್ಲ",
+    "urgentNotice": "ದಯವಿಟ್ಟು ಈಗಲೇ ಸಿಬ್ಬಂದಿ ಮೇಜಿಗೆ ಹೋಗಿ. ಅವರಿಗೆ ತಿಳಿಸಿದ್ದೇವೆ.",
+    "summary": "ರೋಗಿಯ ಸಾರಾಂಶ",
+    "redFlags": "ಈಗ ಪರಿಶೀಲಿಸಿ",
+    "unclear": "ಸ್ಪಷ್ಟವಿಲ್ಲ ಅಥವಾ ಉತ್ತರಿಸಿಲ್ಲ",
+    "originalWords": "ರೋಗಿಯ ಸ್ವಂತ ಮಾತುಗಳು",
+    "translation": "ಇಂಗ್ಲಿಷ್ ಅನುವಾದ",
+    "translationPending": "ಸಿಬ್ಬಂದಿ ಅನುವಾದ ಅಗತ್ಯ",
+    "noAudioSaved": "ಧ್ವನಿ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ",
+    "prototypeNote": "ಮಾದರಿ ಮಾತ್ರ · ವೈದ್ಯಕೀಯ ಪರಿಶೀಲನೆ ಅಗತ್ಯ",
+    "staffHasDetails": "ವೈದ್ಯರಿಗೆ ನಿಮ್ಮ ವಿವರಗಳು ಬಂದಿವೆ",
+    "helper": "ಯಾರೋ ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದಾರೆ",
+    "readBack": "ನಿಮ್ಮ ಸಾರಾಂಶವನ್ನು ಕೇಳಿ",
+    "language": "ಭಾಷೆ",
+    "choose": "ಆಯ್ಕೆಮಾಡಿ",
+    "today": "ಇಂದು"
+  },
+  "questions": {
+    "role": "ನೀವು ರೋಗಿಯೇ ಅಥವಾ ರೋಗಿಗೆ ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದೀರಾ?",
+    "age": "ರೋಗಿಯ ವಯಸ್ಸಿನ ಗುಂಪು ಯಾವುದು?",
+    "sex": "ರೋಗಿಯ ಲಿಂಗ ಯಾವುದು?",
+    "complaint": "ಏನು ತೊಂದರೆ? ನಿಮ್ಮ ಮಾತಿನಲ್ಲಿ ಹೇಳಿ.",
+    "location": "ಎಲ್ಲಿ ಅನುಭವವಾಗುತ್ತದೆ?",
+    "duration": "ಇದು ಎಷ್ಟು ಕಾಲದಿಂದ ಇದೆ?",
+    "severity": "ಇದು ಎಷ್ಟು ತೀವ್ರವಾಗಿದೆ?",
+    "symptoms": "ಇವುಗಳಲ್ಲಿ ಯಾವುದಾದರೂ ಈಗ ಇದೆಯೇ? ಅನ್ವಯಿಸುವುದನ್ನು ಆಯ್ಕೆಮಾಡಿ.",
+    "allergies": "ನಿಮಗೆ ಯಾವುದಾದರೂ ಅಲರ್ಜಿ ಇದೆಯೇ?",
+    "medicines": "ಈಗ ಯಾವ ಔಷಧಿ ತೆಗೆದುಕೊಳ್ಳುತ್ತೀರಿ?",
+    "conditions": "ತಿಳಿದ ಆರೋಗ್ಯ ಸಮಸ್ಯೆಗಳಿವೆಯೇ?",
+    "pregnancy": "ಗರ್ಭಿಣಿಯಾಗಿರುವ ಸಾಧ್ಯತೆ ಇದೆಯೇ?",
+    "clarification": "Gas ಎಂದರೆ ಹೇಗೆ ಅನಿಸುತ್ತದೆ?"
+  },
+  "options": {
+    "role": {
+      "self": "ನಾನೇ ರೋಗಿ",
+      "helper": "ನಾನು ಸಹಾಯ ಮಾಡುತ್ತಿದ್ದೇನೆ"
+    },
+    "age": {
+      "infant": "1 ವರ್ಷದೊಳಗೆ",
+      "child": "1–12 ವರ್ಷ",
+      "teen": "13–17 ವರ್ಷ",
+      "adult": "18–59 ವರ್ಷ",
+      "older": "60 ವರ್ಷ ಅಥವಾ ಹೆಚ್ಚು"
+    },
+    "sex": {
+      "female": "ಮಹಿಳೆ",
+      "male": "ಪುರುಷ",
+      "prefer": "ಹೇಳಲು ಇಷ್ಟವಿಲ್ಲ"
+    },
+    "location": {
+      "chest": "ಎದೆ",
+      "stomach": "ಹೊಟ್ಟೆ",
+      "head": "ತಲೆ",
+      "back": "ಬೆನ್ನು",
+      "whole": "ದೇಹದಾದ್ಯಂತ",
+      "other": "ಬೇರೆ ಸ್ಥಳ"
+    },
+    "duration": {
+      "lessHour": "ಒಂದು ಗಂಟೆಯೊಳಗೆ",
+      "oneDay": "ಇಂದು",
+      "severalDays": "ಕೆಲವು ದಿನಗಳು",
+      "week": "ಸುಮಾರು ಒಂದು ವಾರ",
+      "month": "ಸುಮಾರು ಒಂದು ತಿಂಗಳು",
+      "long": "ಒಂದು ತಿಂಗಳಿಗಿಂತ ಹೆಚ್ಚು",
+      "unknown": "ತಿಳಿದಿಲ್ಲ"
+    },
+    "severity": {
+      "mild": "ಸ್ವಲ್ಪ",
+      "moderate": "ಮಧ್ಯಮ",
+      "strong": "ಹೆಚ್ಚು",
+      "severe": "ತುಂಬಾ ಹೆಚ್ಚು",
+      "unknown": "ತಿಳಿದಿಲ್ಲ"
+    },
+    "allergies": {
+      "none": "ತಿಳಿದ ಅಲರ್ಜಿ ಇಲ್ಲ",
+      "known": "ಅಲರ್ಜಿ ಇದೆ",
+      "unsure": "ತಿಳಿದಿಲ್ಲ"
+    },
+    "urgent": [
+      {
+        "key": "chestPressure",
+        "concept": "SYMPTOM_CHEST_PRESSURE",
+        "label": "ಎದೆಯಲ್ಲಿ ಭಾರವಾದ ಒತ್ತಡ ಅಥವಾ ಬಿಗಿತ"
+      },
+      {
+        "key": "breathlessness",
+        "concept": "SYMPTOM_BREATHLESSNESS",
+        "label": "ಉಸಿರಾಡಲು ತೊಂದರೆ"
+      },
+      {
+        "key": "fainting",
+        "concept": "SYMPTOM_FAINTING",
+        "label": "ಮೂರ್ಛೆ ಅಥವಾ ಮೂರ್ಛೆ ಬರುವಂತಾಗುವುದು"
+      },
+      {
+        "key": "faceDroop",
+        "concept": "SYMPTOM_FACE_DROOP",
+        "label": "ಮುಖ ಒಂದು ಕಡೆ ವಾಲುವುದು"
+      },
+      {
+        "key": "slurredSpeech",
+        "concept": "SYMPTOM_SLURRED_SPEECH",
+        "label": "ಮಾತು ತೊದಲುವುದು"
+      },
+      {
+        "key": "oneSidedWeakness",
+        "concept": "SYMPTOM_ONE_SIDED_WEAKNESS",
+        "label": "ದೇಹದ ಒಂದು ಭಾಗದಲ್ಲಿ ಬಲಹೀನತೆ"
+      },
+      {
+        "key": "severeBleeding",
+        "concept": "SYMPTOM_SEVERE_BLEEDING",
+        "label": "ನಿಲ್ಲದ ಭಾರೀ ರಕ್ತಸ್ರಾವ"
+      },
+      {
+        "key": "pregnancyBleeding",
+        "concept": "SYMPTOM_PREGNANCY_BLEEDING",
+        "label": "ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ರಕ್ತಸ್ರಾವ"
+      },
+      {
+        "key": "infantFever",
+        "concept": "SYMPTOM_HIGH_FEVER_INFANT",
+        "label": "ಒಂದು ವರ್ಷದೊಳಗಿನ ಮಗುವಿಗೆ ಹೆಚ್ಚು ಜ್ವರ"
+      },
+      {
+        "key": "selfHarm",
+        "concept": "SYMPTOM_SELF_HARM_TALK",
+        "label": "ನಿಮಗೆ ನೀವೇ ಹಾನಿ ಮಾಡುವ ಆಲೋಚನೆಗಳು"
+      }
+    ],
+    "clarity": {
+      "gas": [
+        "ಉರಿ",
+        "ಹೊಟ್ಟೆ ಉಬ್ಬರ",
+        "ಎದೆಯಲ್ಲಿ ಭಾರವಾದ ಒತ್ತಡದ ನೋವು"
+      ],
+      "sugar": [
+        "ರಕ್ತದ ಸಕ್ಕರೆ",
+        "ಸಿಹಿ ರುಚಿ ಅಥವಾ ಆಹಾರ",
+        "ಬೇರೆ ಯಾವುದಾದರೂ"
+      ],
+      "weakness": [
+        "ದೇಹದಾದ್ಯಂತ ದಣಿವು",
+        "ಒಂದು ಭಾಗದಲ್ಲಿ ಬಲಹೀನತೆ",
+        "ಬೇರೆ ಯಾವುದಾದರೂ"
+      ],
+      "heat": [
+        "ಬಿಸಿಯಾಗಿರುವ ಅನುಭವ",
+        "ಅಳತೆಯ ಜ್ವರ",
+        "ಉರಿಯುವ ಅನುಭವ"
+      ]
+    },
+    "yesNo": {
+      "yes": "ಹೌದು",
+      "no": "ಇಲ್ಲ",
+      "unknown": "ತಿಳಿದಿಲ್ಲ"
+    }
+  },
+  "numberWords": [
+    "ಸೊನ್ನೆ",
+    "ಒಂದು",
+    "ಎರಡು",
+    "ಮೂರು",
+    "ನಾಲ್ಕು",
+    "ಐದು",
+    "ಆರು",
+    "ಏಳು",
+    "ಎಂಟು",
+    "ಒಂಬತ್ತು",
+    "ಹತ್ತು"
+  ],
+  "durationUnits": [
+    "ನಿಮಿಷ",
+    "ಗಂಟೆ",
+    "ದಿನ",
+    "ವಾರ",
+    "ತಿಂಗಳು"
+  ],
+  "ambiguousTerms": {
+    "gas": [
+      "gas",
+      "ಗ್ಯಾಸ್"
+    ],
+    "sugar": [
+      "sugar",
+      "ಶುಗರ್",
+      "ಸಕ್ಕರೆ"
+    ],
+    "weakness": [
+      "weakness",
+      "ಬಲಹೀನತೆ",
+      "ನಿಶ್ಶಕ್ತಿ"
+    ],
+    "heat": [
+      "heat",
+      "ಬಿಸಿ",
+      "ಜ್ವರ"
+    ]
+  }
 }

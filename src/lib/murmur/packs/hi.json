@@ -1,7 +1,225 @@
 {
-  "code":"hi","speechCode":"hi-IN","name":"Hindi","native":"हिन्दी","direction":"ltr",
-  "ui":{"chooseLanguage":"अपनी भाषा चुनें","sayLanguage":"अपनी भाषा बोलें","patient":"मरीज़","doctor":"डॉक्टर","demo":"डेमो मरीज़","tryDemo":"डेमो खोलें","tapOrSpeak":"छूकर जवाब दें या बोलें","voiceUnavailable":"यहाँ आवाज़ नहीं चल रही है। छूकर जवाब दें या लिखें।","heard":"मैंने सुना","correct":"सही है","change":"बदलें","listen":"फिर सुनें","notSure":"पक्का नहीं","none":"कुछ नहीं","skip":"यह सवाल छोड़ें","callStaff":"स्टाफ़ को बुलाएँ","continue":"आगे बढ़ें","handover":"डॉक्टर को भेजें","patientReported":"मरीज़ ने बताया · जाँच नहीं हुई","urgentNotice":"कृपया अभी स्टाफ़ डेस्क पर जाएँ। हमने उन्हें बता दिया है।","summary":"मरीज़ का सार","redFlags":"कृपया अभी देखें","unclear":"अस्पष्ट या जवाब नहीं मिला","originalWords":"मरीज़ के अपने शब्द","translation":"अंग्रेज़ी अनुवाद","translationPending":"स्टाफ़ से अनुवाद चाहिए","noAudioSaved":"आवाज़ सेव नहीं होती","prototypeNote":"सिर्फ़ नमूना · भाषा और सवालों की चिकित्सकीय समीक्षा ज़रूरी है","staffHasDetails":"डॉक्टर को आपकी जानकारी मिल गई है","helper":"कोई मदद कर रहा है","readBack":"कृपया अपना सार सुनें","language":"भाषा","choose":"चुनें","today":"आज"},
-  "questions":{"role":"क्या आप मरीज़ हैं या मरीज़ की मदद कर रहे हैं?","age":"मरीज़ की उम्र का समूह क्या है?","sex":"मरीज़ का लिंग क्या है?","complaint":"क्या परेशानी है? अपने शब्दों में बताइए।","location":"यह कहाँ महसूस होता है?","duration":"यह कब से हो रहा है?","severity":"यह कितना तेज़ है?","symptoms":"क्या इनमें से कुछ अभी हो रहा है? सभी चुनें।","allergies":"क्या आपको किसी चीज़ से एलर्जी है?","medicines":"आप अभी कौन सी दवाएँ लेते हैं?","conditions":"क्या आपको कोई पुरानी बीमारी है?","pregnancy":"क्या गर्भवती होने की संभावना है?","clarification":"गैस कहने पर कैसा महसूस होता है?"},
-  "options":{"role":{"self":"मैं मरीज़ हूँ","helper":"मैं मदद कर रहा/रही हूँ"},"age":{"infant":"1 साल से कम","child":"1–12 साल","teen":"13–17 साल","adult":"18–59 साल","older":"60 साल या अधिक"},"sex":{"female":"महिला","male":"पुरुष","prefer":"नहीं बताना"},"location":{"chest":"छाती","stomach":"पेट","head":"सिर","back":"पीठ","whole":"पूरे शरीर में","other":"कहीं और"},"duration":{"lessHour":"एक घंटे से कम","oneDay":"आज","severalDays":"कुछ दिन","week":"लगभग एक हफ़्ता","month":"लगभग एक महीना","long":"एक महीने से ज़्यादा","unknown":"पक्का नहीं"},"severity":{"mild":"थोड़ा","moderate":"कुछ","strong":"काफ़ी","severe":"बहुत ज़्यादा","unknown":"पक्का नहीं"},"allergies":{"none":"कोई ज्ञात एलर्जी नहीं","known":"एलर्जी है","unsure":"पक्का नहीं"},"urgent":[{"key":"chestPressure","concept":"SYMPTOM_CHEST_PRESSURE","label":"छाती में भारी दबाव या जकड़न"},{"key":"breathlessness","concept":"SYMPTOM_BREATHLESSNESS","label":"साँस लेने में दिक्कत"},{"key":"fainting","concept":"SYMPTOM_FAINTING","label":"बेहोश होना या होने जैसा लगना"},{"key":"faceDroop","concept":"SYMPTOM_FACE_DROOP","label":"चेहरा एक तरफ़ झुकना"},{"key":"slurredSpeech","concept":"SYMPTOM_SLURRED_SPEECH","label":"बोली लड़खड़ाना"},{"key":"oneSidedWeakness","concept":"SYMPTOM_ONE_SIDED_WEAKNESS","label":"शरीर के एक तरफ़ कमज़ोरी"},{"key":"severeBleeding","concept":"SYMPTOM_SEVERE_BLEEDING","label":"बहुत खून बहना जो रुक न रहा हो"},{"key":"pregnancyBleeding","concept":"SYMPTOM_PREGNANCY_BLEEDING","label":"गर्भावस्था में खून बहना"},{"key":"infantFever","concept":"SYMPTOM_HIGH_FEVER_INFANT","label":"एक साल से छोटे बच्चे को तेज़ बुखार"},{"key":"selfHarm","concept":"SYMPTOM_SELF_HARM_TALK","label":"खुद को चोट पहुँचाने के विचार"}],"clarity":{"gas":["जलन","पेट फूलना","छाती में भारी दबाव वाला दर्द"],"sugar":["खून की शुगर","मीठा स्वाद या खाना","कुछ और"],"weakness":["पूरे शरीर में थकान","एक तरफ़ कमज़ोरी","कुछ और"],"heat":["गर्मी लगना","नापा हुआ बुखार","जलन महसूस होना"]}},
-  "numberWords":["शून्य","एक","दो","तीन","चार","पाँच","छह","सात","आठ","नौ","दस"],"durationUnits":["मिनट","घंटा","दिन","हफ़्ता","महीना"],"ambiguousTerms":{"gas":["gas","गैस"],"sugar":["sugar","शुगर","ब्लड शुगर"],"weakness":["weakness","कमज़ोरी","कमजोरी"],"heat":["heat","गर्मी","गरम"]}
+  "code": "hi",
+  "speechCode": "hi-IN",
+  "name": "Hindi",
+  "native": "हिन्दी",
+  "direction": "ltr",
+  "ui": {
+    "chooseLanguage": "अपनी भाषा चुनें",
+    "sayLanguage": "अपनी भाषा बोलें",
+    "patient": "मरीज़",
+    "doctor": "डॉक्टर",
+    "demo": "डेमो मरीज़",
+    "tryDemo": "डेमो खोलें",
+    "tapOrSpeak": "छूकर जवाब दें या बोलें",
+    "voiceUnavailable": "यहाँ आवाज़ नहीं चल रही है। छूकर जवाब दें या लिखें।",
+    "heard": "मैंने सुना",
+    "correct": "सही है",
+    "change": "बदलें",
+    "listen": "फिर सुनें",
+    "notSure": "पक्का नहीं",
+    "none": "कुछ नहीं",
+    "skip": "यह सवाल छोड़ें",
+    "callStaff": "स्टाफ़ को बुलाएँ",
+    "continue": "आगे बढ़ें",
+    "handover": "डॉक्टर को भेजें",
+    "patientReported": "मरीज़ ने बताया · जाँच नहीं हुई",
+    "urgentNotice": "कृपया अभी स्टाफ़ डेस्क पर जाएँ। हमने उन्हें बता दिया है।",
+    "summary": "मरीज़ का सार",
+    "redFlags": "कृपया अभी देखें",
+    "unclear": "अस्पष्ट या जवाब नहीं मिला",
+    "originalWords": "मरीज़ के अपने शब्द",
+    "translation": "अंग्रेज़ी अनुवाद",
+    "translationPending": "स्टाफ़ से अनुवाद चाहिए",
+    "noAudioSaved": "आवाज़ सेव नहीं होती",
+    "prototypeNote": "सिर्फ़ नमूना · भाषा और सवालों की चिकित्सकीय समीक्षा ज़रूरी है",
+    "staffHasDetails": "डॉक्टर को आपकी जानकारी मिल गई है",
+    "helper": "कोई मदद कर रहा है",
+    "readBack": "कृपया अपना सार सुनें",
+    "language": "भाषा",
+    "choose": "चुनें",
+    "today": "आज"
+  },
+  "questions": {
+    "role": "क्या आप मरीज़ हैं या मरीज़ की मदद कर रहे हैं?",
+    "age": "मरीज़ की उम्र का समूह क्या है?",
+    "sex": "मरीज़ का लिंग क्या है?",
+    "complaint": "क्या परेशानी है? अपने शब्दों में बताइए।",
+    "location": "यह कहाँ महसूस होता है?",
+    "duration": "यह कब से हो रहा है?",
+    "severity": "यह कितना तेज़ है?",
+    "symptoms": "क्या इनमें से कुछ अभी हो रहा है? सभी चुनें।",
+    "allergies": "क्या आपको किसी चीज़ से एलर्जी है?",
+    "medicines": "आप अभी कौन सी दवाएँ लेते हैं?",
+    "conditions": "क्या आपको कोई पुरानी बीमारी है?",
+    "pregnancy": "क्या गर्भवती होने की संभावना है?",
+    "clarification": "गैस कहने पर कैसा महसूस होता है?"
+  },
+  "options": {
+    "role": {
+      "self": "मैं मरीज़ हूँ",
+      "helper": "मैं मदद कर रहा/रही हूँ"
+    },
+    "age": {
+      "infant": "1 साल से कम",
+      "child": "1–12 साल",
+      "teen": "13–17 साल",
+      "adult": "18–59 साल",
+      "older": "60 साल या अधिक"
+    },
+    "sex": {
+      "female": "महिला",
+      "male": "पुरुष",
+      "prefer": "नहीं बताना"
+    },
+    "location": {
+      "chest": "छाती",
+      "stomach": "पेट",
+      "head": "सिर",
+      "back": "पीठ",
+      "whole": "पूरे शरीर में",
+      "other": "कहीं और"
+    },
+    "duration": {
+      "lessHour": "एक घंटे से कम",
+      "oneDay": "आज",
+      "severalDays": "कुछ दिन",
+      "week": "लगभग एक हफ़्ता",
+      "month": "लगभग एक महीना",
+      "long": "एक महीने से ज़्यादा",
+      "unknown": "पक्का नहीं"
+    },
+    "severity": {
+      "mild": "थोड़ा",
+      "moderate": "कुछ",
+      "strong": "काफ़ी",
+      "severe": "बहुत ज़्यादा",
+      "unknown": "पक्का नहीं"
+    },
+    "allergies": {
+      "none": "कोई ज्ञात एलर्जी नहीं",
+      "known": "एलर्जी है",
+      "unsure": "पक्का नहीं"
+    },
+    "urgent": [
+      {
+        "key": "chestPressure",
+        "concept": "SYMPTOM_CHEST_PRESSURE",
+        "label": "छाती में भारी दबाव या जकड़न"
+      },
+      {
+        "key": "breathlessness",
+        "concept": "SYMPTOM_BREATHLESSNESS",
+        "label": "साँस लेने में दिक्कत"
+      },
+      {
+        "key": "fainting",
+        "concept": "SYMPTOM_FAINTING",
+        "label": "बेहोश होना या होने जैसा लगना"
+      },
+      {
+        "key": "faceDroop",
+        "concept": "SYMPTOM_FACE_DROOP",
+        "label": "चेहरा एक तरफ़ झुकना"
+      },
+      {
+        "key": "slurredSpeech",
+        "concept": "SYMPTOM_SLURRED_SPEECH",
+        "label": "बोली लड़खड़ाना"
+      },
+      {
+        "key": "oneSidedWeakness",
+        "concept": "SYMPTOM_ONE_SIDED_WEAKNESS",
+        "label": "शरीर के एक तरफ़ कमज़ोरी"
+      },
+      {
+        "key": "severeBleeding",
+        "concept": "SYMPTOM_SEVERE_BLEEDING",
+        "label": "बहुत खून बहना जो रुक न रहा हो"
+      },
+      {
+        "key": "pregnancyBleeding",
+        "concept": "SYMPTOM_PREGNANCY_BLEEDING",
+        "label": "गर्भावस्था में खून बहना"
+      },
+      {
+        "key": "infantFever",
+        "concept": "SYMPTOM_HIGH_FEVER_INFANT",
+        "label": "एक साल से छोटे बच्चे को तेज़ बुखार"
+      },
+      {
+        "key": "selfHarm",
+        "concept": "SYMPTOM_SELF_HARM_TALK",
+        "label": "खुद को चोट पहुँचाने के विचार"
+      }
+    ],
+    "clarity": {
+      "gas": [
+        "जलन",
+        "पेट फूलना",
+        "छाती में भारी दबाव वाला दर्द"
+      ],
+      "sugar": [
+        "खून की शुगर",
+        "मीठा स्वाद या खाना",
+        "कुछ और"
+      ],
+      "weakness": [
+        "पूरे शरीर में थकान",
+        "एक तरफ़ कमज़ोरी",
+        "कुछ और"
+      ],
+      "heat": [
+        "गर्मी लगना",
+        "नापा हुआ बुखार",
+        "जलन महसूस होना"
+      ]
+    },
+    "yesNo": {
+      "yes": "हाँ",
+      "no": "नहीं",
+      "unknown": "पक्का नहीं"
+    }
+  },
+  "numberWords": [
+    "शून्य",
+    "एक",
+    "दो",
+    "तीन",
+    "चार",
+    "पाँच",
+    "छह",
+    "सात",
+    "आठ",
+    "नौ",
+    "दस"
+  ],
+  "durationUnits": [
+    "मिनट",
+    "घंटा",
+    "दिन",
+    "हफ़्ता",
+    "महीना"
+  ],
+  "ambiguousTerms": {
+    "gas": [
+      "gas",
+      "गैस"
+    ],
+    "sugar": [
+      "sugar",
+      "शुगर",
+      "ब्लड शुगर"
+    ],
+    "weakness": [
+      "weakness",
+      "कमज़ोरी",
+      "कमजोरी"
+    ],
+    "heat": [
+      "heat",
+      "गर्मी",
+      "गरम"
+    ]
+  }
 }

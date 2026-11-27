@@ -1,7 +1,225 @@
 {
-  "code":"pa","speechCode":"pa-IN","name":"Punjabi","native":"ਪੰਜਾਬੀ","direction":"ltr",
-  "ui":{"chooseLanguage":"ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ","sayLanguage":"ਆਪਣੀ ਭਾਸ਼ਾ ਬੋਲੋ","patient":"ਮਰੀਜ਼","doctor":"ਡਾਕਟਰ","demo":"ਨਮੂਨਾ ਮਰੀਜ਼","tryDemo":"ਨਮੂਨਾ ਖੋਲ੍ਹੋ","tapOrSpeak":"ਛੂਹ ਕੇ ਜਾਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦਿਓ","voiceUnavailable":"ਇੱਥੇ ਆਵਾਜ਼ ਦੀ ਸਹੂਲਤ ਨਹੀਂ। ਛੂਹ ਕੇ ਜਾਂ ਲਿਖ ਕੇ ਜਵਾਬ ਦਿਓ।","heard":"ਮੈਂ ਸੁਣਿਆ","correct":"ਠੀਕ","change":"ਬਦਲੋ","listen":"ਮੁੜ ਸੁਣੋ","notSure":"ਪੱਕਾ ਨਹੀਂ","none":"ਕੁਝ ਨਹੀਂ","skip":"ਇਹ ਸਵਾਲ ਛੱਡੋ","callStaff":"ਸਟਾਫ਼ ਨੂੰ ਬੁਲਾਓ","continue":"ਅੱਗੇ ਜਾਓ","handover":"ਡਾਕਟਰ ਨੂੰ ਭੇਜੋ","patientReported":"ਮਰੀਜ਼ ਨੇ ਦੱਸਿਆ · ਜਾਂਚਿਆ ਨਹੀਂ","urgentNotice":"ਕਿਰਪਾ ਕਰਕੇ ਹੁਣੇ ਸਟਾਫ਼ ਡੈਸਕ ਤੇ ਜਾਓ। ਅਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸ ਦਿੱਤਾ ਹੈ।","summary":"ਮਰੀਜ਼ ਦਾ ਸਾਰ","redFlags":"ਹੁਣੇ ਵੇਖੋ","unclear":"ਸਪਸ਼ਟ ਨਹੀਂ ਜਾਂ ਜਵਾਬ ਨਹੀਂ","originalWords":"ਮਰੀਜ਼ ਦੇ ਆਪਣੇ ਸ਼ਬਦ","translation":"ਅੰਗਰੇਜ਼ੀ ਅਨੁਵਾਦ","translationPending":"ਸਟਾਫ਼ ਤੋਂ ਅਨੁਵਾਦ ਚਾਹੀਦਾ","noAudioSaved":"ਆਵਾਜ਼ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾਂਦੀ","prototypeNote":"ਸਿਰਫ਼ ਨਮੂਨਾ · ਡਾਕਟਰੀ ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ","staffHasDetails":"ਡਾਕਟਰ ਕੋਲ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਹੈ","helper":"ਕੋਈ ਮਦਦ ਕਰ ਰਿਹਾ ਹੈ","readBack":"ਆਪਣਾ ਸਾਰ ਸੁਣੋ","language":"ਭਾਸ਼ਾ","choose":"ਚੁਣੋ","today":"ਅੱਜ"},
-  "questions":{"role":"ਕੀ ਤੁਸੀਂ ਮਰੀਜ਼ ਹੋ ਜਾਂ ਮਰੀਜ਼ ਦੀ ਮਦਦ ਕਰ ਰਹੇ ਹੋ?","age":"ਮਰੀਜ਼ ਦੀ ਉਮਰ ਦਾ ਸਮੂਹ ਕੀ ਹੈ?","sex":"ਮਰੀਜ਼ ਦਾ ਲਿੰਗ ਕੀ ਹੈ?","complaint":"ਕੀ ਤਕਲੀਫ਼ ਹੈ? ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ।","location":"ਕਿੱਥੇ ਮਹਿਸੂਸ ਹੁੰਦਾ ਹੈ?","duration":"ਇਹ ਕਿੰਨੇ ਸਮੇਂ ਤੋਂ ਹੈ?","severity":"ਇਹ ਕਿੰਨਾ ਤੇਜ਼ ਹੈ?","symptoms":"ਕੀ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੁਝ ਹੁਣ ਹੈ? ਜੋ ਲਾਗੂ ਹੋਵੇ ਚੁਣੋ।","allergies":"ਕੀ ਤੁਹਾਨੂੰ ਕੋਈ ਐਲਰਜੀ ਹੈ?","medicines":"ਹੁਣ ਕਿਹੜੀਆਂ ਦਵਾਈਆਂ ਲੈਂਦੇ ਹੋ?","conditions":"ਕੋਈ ਜਾਣੀ ਸਿਹਤ ਸਮੱਸਿਆ ਹੈ?","pregnancy":"ਕੀ ਗਰਭਵਤੀ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ ਹੈ?","clarification":"Gas ਕਹਿਣ ਤੇ ਕਿਵੇਂ ਮਹਿਸੂਸ ਹੁੰਦਾ ਹੈ?"},
-  "options":{"role":{"self":"ਮੈਂ ਮਰੀਜ਼ ਹਾਂ","helper":"ਮੈਂ ਮਦਦ ਕਰ ਰਿਹਾ/ਰਹੀ ਹਾਂ"},"age":{"infant":"1 ਸਾਲ ਤੋਂ ਘੱਟ","child":"1–12 ਸਾਲ","teen":"13–17 ਸਾਲ","adult":"18–59 ਸਾਲ","older":"60 ਸਾਲ ਜਾਂ ਵੱਧ"},"sex":{"female":"ਔਰਤ","male":"ਮਰਦ","prefer":"ਦੱਸਣਾ ਨਹੀਂ"},"location":{"chest":"ਛਾਤੀ","stomach":"ਪੇਟ","head":"ਸਿਰ","back":"ਪਿੱਠ","whole":"ਸਾਰੇ ਸਰੀਰ ਵਿੱਚ","other":"ਹੋਰ ਥਾਂ"},"duration":{"lessHour":"ਇੱਕ ਘੰਟੇ ਤੋਂ ਘੱਟ","oneDay":"ਅੱਜ","severalDays":"ਕੁਝ ਦਿਨ","week":"ਲਗਭਗ ਇੱਕ ਹਫ਼ਤਾ","month":"ਲਗਭਗ ਇੱਕ ਮਹੀਨਾ","long":"ਇੱਕ ਮਹੀਨੇ ਤੋਂ ਵੱਧ","unknown":"ਪੱਕਾ ਨਹੀਂ"},"severity":{"mild":"ਥੋੜ੍ਹਾ","moderate":"ਦਰਮਿਆਨਾ","strong":"ਜ਼ਿਆਦਾ","severe":"ਬਹੁਤ ਜ਼ਿਆਦਾ","unknown":"ਪੱਕਾ ਨਹੀਂ"},"allergies":{"none":"ਜਾਣੀ ਐਲਰਜੀ ਨਹੀਂ","known":"ਐਲਰਜੀ ਹੈ","unsure":"ਪੱਕਾ ਨਹੀਂ"},"urgent":[{"key":"chestPressure","concept":"SYMPTOM_CHEST_PRESSURE","label":"ਛਾਤੀ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ ਜਾਂ ਜਕੜਨ"},{"key":"breathlessness","concept":"SYMPTOM_BREATHLESSNESS","label":"ਸਾਹ ਲੈਣ ਵਿੱਚ ਔਖ"},{"key":"fainting","concept":"SYMPTOM_FAINTING","label":"ਬੇਹੋਸ਼ ਹੋਣਾ ਜਾਂ ਐਸਾ ਲੱਗਣਾ"},{"key":"faceDroop","concept":"SYMPTOM_FACE_DROOP","label":"ਚਿਹਰਾ ਇੱਕ ਪਾਸੇ ਝੁਕਣਾ"},{"key":"slurredSpeech","concept":"SYMPTOM_SLURRED_SPEECH","label":"ਬੋਲਣ ਵਿੱਚ ਲੜਖੜਾਹਟ"},{"key":"oneSidedWeakness","concept":"SYMPTOM_ONE_SIDED_WEAKNESS","label":"ਸਰੀਰ ਦੇ ਇੱਕ ਪਾਸੇ ਕਮਜ਼ੋਰੀ"},{"key":"severeBleeding","concept":"SYMPTOM_SEVERE_BLEEDING","label":"ਨਾ ਰੁਕਣ ਵਾਲਾ ਵੱਧ ਖੂਨ ਵਗਣਾ"},{"key":"pregnancyBleeding","concept":"SYMPTOM_PREGNANCY_BLEEDING","label":"ਗਰਭ ਅਵਸਥਾ ਦੌਰਾਨ ਖੂਨ ਵਗਣਾ"},{"key":"infantFever","concept":"SYMPTOM_HIGH_FEVER_INFANT","label":"ਇੱਕ ਸਾਲ ਤੋਂ ਛੋਟੇ ਬੱਚੇ ਨੂੰ ਤੇਜ਼ ਬੁਖ਼ਾਰ"},{"key":"selfHarm","concept":"SYMPTOM_SELF_HARM_TALK","label":"ਆਪਣੇ ਆਪ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚਾਉਣ ਦੇ ਖ਼ਿਆਲ"}],"clarity":{"gas":["ਜਲਣ","ਪੇਟ ਫੁੱਲਣਾ","ਛਾਤੀ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ ਵਾਲਾ ਦਰਦ"],"sugar":["ਖੂਨ ਦੀ ਸ਼ੱਕਰ","ਮਿੱਠਾ ਸਵਾਦ ਜਾਂ ਖਾਣਾ","ਕੁਝ ਹੋਰ"],"weakness":["ਸਾਰੇ ਸਰੀਰ ਵਿੱਚ ਥਕਾਵਟ","ਇੱਕ ਪਾਸੇ ਕਮਜ਼ੋਰੀ","ਕੁਝ ਹੋਰ"],"heat":["ਗਰਮੀ ਮਹਿਸੂਸ ਹੋਣਾ","ਮਾਪਿਆ ਬੁਖ਼ਾਰ","ਜਲਣ ਮਹਿਸੂਸ ਹੋਣਾ"]}},
-  "numberWords":["ਸਿਫ਼ਰ","ਇੱਕ","ਦੋ","ਤਿੰਨ","ਚਾਰ","ਪੰਜ","ਛੇ","ਸੱਤ","ਅੱਠ","ਨੌਂ","ਦਸ"],"durationUnits":["ਮਿੰਟ","ਘੰਟਾ","ਦਿਨ","ਹਫ਼ਤਾ","ਮਹੀਨਾ"],"ambiguousTerms":{"gas":["gas","ਗੈਸ"],"sugar":["sugar","ਸ਼ੂਗਰ","ਸ਼ੱਕਰ"],"weakness":["weakness","ਕਮਜ਼ੋਰੀ","ਥਕਾਵਟ"],"heat":["heat","ਗਰਮੀ","ਬੁਖ਼ਾਰ"]}
+  "code": "pa",
+  "speechCode": "pa-IN",
+  "name": "Punjabi",
+  "native": "ਪੰਜਾਬੀ",
+  "direction": "ltr",
+  "ui": {
+    "chooseLanguage": "ਆਪਣੀ ਭਾਸ਼ਾ ਚੁਣੋ",
+    "sayLanguage": "ਆਪਣੀ ਭਾਸ਼ਾ ਬੋਲੋ",
+    "patient": "ਮਰੀਜ਼",
+    "doctor": "ਡਾਕਟਰ",
+    "demo": "ਨਮੂਨਾ ਮਰੀਜ਼",
+    "tryDemo": "ਨਮੂਨਾ ਖੋਲ੍ਹੋ",
+    "tapOrSpeak": "ਛੂਹ ਕੇ ਜਾਂ ਬੋਲ ਕੇ ਜਵਾਬ ਦਿਓ",
+    "voiceUnavailable": "ਇੱਥੇ ਆਵਾਜ਼ ਦੀ ਸਹੂਲਤ ਨਹੀਂ। ਛੂਹ ਕੇ ਜਾਂ ਲਿਖ ਕੇ ਜਵਾਬ ਦਿਓ।",
+    "heard": "ਮੈਂ ਸੁਣਿਆ",
+    "correct": "ਠੀਕ",
+    "change": "ਬਦਲੋ",
+    "listen": "ਮੁੜ ਸੁਣੋ",
+    "notSure": "ਪੱਕਾ ਨਹੀਂ",
+    "none": "ਕੁਝ ਨਹੀਂ",
+    "skip": "ਇਹ ਸਵਾਲ ਛੱਡੋ",
+    "callStaff": "ਸਟਾਫ਼ ਨੂੰ ਬੁਲਾਓ",
+    "continue": "ਅੱਗੇ ਜਾਓ",
+    "handover": "ਡਾਕਟਰ ਨੂੰ ਭੇਜੋ",
+    "patientReported": "ਮਰੀਜ਼ ਨੇ ਦੱਸਿਆ · ਜਾਂਚਿਆ ਨਹੀਂ",
+    "urgentNotice": "ਕਿਰਪਾ ਕਰਕੇ ਹੁਣੇ ਸਟਾਫ਼ ਡੈਸਕ ਤੇ ਜਾਓ। ਅਸੀਂ ਉਨ੍ਹਾਂ ਨੂੰ ਦੱਸ ਦਿੱਤਾ ਹੈ।",
+    "summary": "ਮਰੀਜ਼ ਦਾ ਸਾਰ",
+    "redFlags": "ਹੁਣੇ ਵੇਖੋ",
+    "unclear": "ਸਪਸ਼ਟ ਨਹੀਂ ਜਾਂ ਜਵਾਬ ਨਹੀਂ",
+    "originalWords": "ਮਰੀਜ਼ ਦੇ ਆਪਣੇ ਸ਼ਬਦ",
+    "translation": "ਅੰਗਰੇਜ਼ੀ ਅਨੁਵਾਦ",
+    "translationPending": "ਸਟਾਫ਼ ਤੋਂ ਅਨੁਵਾਦ ਚਾਹੀਦਾ",
+    "noAudioSaved": "ਆਵਾਜ਼ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾਂਦੀ",
+    "prototypeNote": "ਸਿਰਫ਼ ਨਮੂਨਾ · ਡਾਕਟਰੀ ਸਮੀਖਿਆ ਲੋੜੀਂਦੀ",
+    "staffHasDetails": "ਡਾਕਟਰ ਕੋਲ ਤੁਹਾਡੀ ਜਾਣਕਾਰੀ ਹੈ",
+    "helper": "ਕੋਈ ਮਦਦ ਕਰ ਰਿਹਾ ਹੈ",
+    "readBack": "ਆਪਣਾ ਸਾਰ ਸੁਣੋ",
+    "language": "ਭਾਸ਼ਾ",
+    "choose": "ਚੁਣੋ",
+    "today": "ਅੱਜ"
+  },
+  "questions": {
+    "role": "ਕੀ ਤੁਸੀਂ ਮਰੀਜ਼ ਹੋ ਜਾਂ ਮਰੀਜ਼ ਦੀ ਮਦਦ ਕਰ ਰਹੇ ਹੋ?",
+    "age": "ਮਰੀਜ਼ ਦੀ ਉਮਰ ਦਾ ਸਮੂਹ ਕੀ ਹੈ?",
+    "sex": "ਮਰੀਜ਼ ਦਾ ਲਿੰਗ ਕੀ ਹੈ?",
+    "complaint": "ਕੀ ਤਕਲੀਫ਼ ਹੈ? ਆਪਣੇ ਸ਼ਬਦਾਂ ਵਿੱਚ ਦੱਸੋ।",
+    "location": "ਕਿੱਥੇ ਮਹਿਸੂਸ ਹੁੰਦਾ ਹੈ?",
+    "duration": "ਇਹ ਕਿੰਨੇ ਸਮੇਂ ਤੋਂ ਹੈ?",
+    "severity": "ਇਹ ਕਿੰਨਾ ਤੇਜ਼ ਹੈ?",
+    "symptoms": "ਕੀ ਇਹਨਾਂ ਵਿੱਚੋਂ ਕੁਝ ਹੁਣ ਹੈ? ਜੋ ਲਾਗੂ ਹੋਵੇ ਚੁਣੋ।",
+    "allergies": "ਕੀ ਤੁਹਾਨੂੰ ਕੋਈ ਐਲਰਜੀ ਹੈ?",
+    "medicines": "ਹੁਣ ਕਿਹੜੀਆਂ ਦਵਾਈਆਂ ਲੈਂਦੇ ਹੋ?",
+    "conditions": "ਕੋਈ ਜਾਣੀ ਸਿਹਤ ਸਮੱਸਿਆ ਹੈ?",
+    "pregnancy": "ਕੀ ਗਰਭਵਤੀ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ ਹੈ?",
+    "clarification": "Gas ਕਹਿਣ ਤੇ ਕਿਵੇਂ ਮਹਿਸੂਸ ਹੁੰਦਾ ਹੈ?"
+  },
+  "options": {
+    "role": {
+      "self": "ਮੈਂ ਮਰੀਜ਼ ਹਾਂ",
+      "helper": "ਮੈਂ ਮਦਦ ਕਰ ਰਿਹਾ/ਰਹੀ ਹਾਂ"
+    },
+    "age": {
+      "infant": "1 ਸਾਲ ਤੋਂ ਘੱਟ",
+      "child": "1–12 ਸਾਲ",
+      "teen": "13–17 ਸਾਲ",
+      "adult": "18–59 ਸਾਲ",
+      "older": "60 ਸਾਲ ਜਾਂ ਵੱਧ"
+    },
+    "sex": {
+      "female": "ਔਰਤ",
+      "male": "ਮਰਦ",
+      "prefer": "ਦੱਸਣਾ ਨਹੀਂ"
+    },
+    "location": {
+      "chest": "ਛਾਤੀ",
+      "stomach": "ਪੇਟ",
+      "head": "ਸਿਰ",
+      "back": "ਪਿੱਠ",
+      "whole": "ਸਾਰੇ ਸਰੀਰ ਵਿੱਚ",
+      "other": "ਹੋਰ ਥਾਂ"
+    },
+    "duration": {
+      "lessHour": "ਇੱਕ ਘੰਟੇ ਤੋਂ ਘੱਟ",
+      "oneDay": "ਅੱਜ",
+      "severalDays": "ਕੁਝ ਦਿਨ",
+      "week": "ਲਗਭਗ ਇੱਕ ਹਫ਼ਤਾ",
+      "month": "ਲਗਭਗ ਇੱਕ ਮਹੀਨਾ",
+      "long": "ਇੱਕ ਮਹੀਨੇ ਤੋਂ ਵੱਧ",
+      "unknown": "ਪੱਕਾ ਨਹੀਂ"
+    },
+    "severity": {
+      "mild": "ਥੋੜ੍ਹਾ",
+      "moderate": "ਦਰਮਿਆਨਾ",
+      "strong": "ਜ਼ਿਆਦਾ",
+      "severe": "ਬਹੁਤ ਜ਼ਿਆਦਾ",
+      "unknown": "ਪੱਕਾ ਨਹੀਂ"
+    },
+    "allergies": {
+      "none": "ਜਾਣੀ ਐਲਰਜੀ ਨਹੀਂ",
+      "known": "ਐਲਰਜੀ ਹੈ",
+      "unsure": "ਪੱਕਾ ਨਹੀਂ"
+    },
+    "urgent": [
+      {
+        "key": "chestPressure",
+        "concept": "SYMPTOM_CHEST_PRESSURE",
+        "label": "ਛਾਤੀ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ ਜਾਂ ਜਕੜਨ"
+      },
+      {
+        "key": "breathlessness",
+        "concept": "SYMPTOM_BREATHLESSNESS",
+        "label": "ਸਾਹ ਲੈਣ ਵਿੱਚ ਔਖ"
+      },
+      {
+        "key": "fainting",
+        "concept": "SYMPTOM_FAINTING",
+        "label": "ਬੇਹੋਸ਼ ਹੋਣਾ ਜਾਂ ਐਸਾ ਲੱਗਣਾ"
+      },
+      {
+        "key": "faceDroop",
+        "concept": "SYMPTOM_FACE_DROOP",
+        "label": "ਚਿਹਰਾ ਇੱਕ ਪਾਸੇ ਝੁਕਣਾ"
+      },
+      {
+        "key": "slurredSpeech",
+        "concept": "SYMPTOM_SLURRED_SPEECH",
+        "label": "ਬੋਲਣ ਵਿੱਚ ਲੜਖੜਾਹਟ"
+      },
+      {
+        "key": "oneSidedWeakness",
+        "concept": "SYMPTOM_ONE_SIDED_WEAKNESS",
+        "label": "ਸਰੀਰ ਦੇ ਇੱਕ ਪਾਸੇ ਕਮਜ਼ੋਰੀ"
+      },
+      {
+        "key": "severeBleeding",
+        "concept": "SYMPTOM_SEVERE_BLEEDING",
+        "label": "ਨਾ ਰੁਕਣ ਵਾਲਾ ਵੱਧ ਖੂਨ ਵਗਣਾ"
+      },
+      {
+        "key": "pregnancyBleeding",
+        "concept": "SYMPTOM_PREGNANCY_BLEEDING",
+        "label": "ਗਰਭ ਅਵਸਥਾ ਦੌਰਾਨ ਖੂਨ ਵਗਣਾ"
+      },
+      {
+        "key": "infantFever",
+        "concept": "SYMPTOM_HIGH_FEVER_INFANT",
+        "label": "ਇੱਕ ਸਾਲ ਤੋਂ ਛੋਟੇ ਬੱਚੇ ਨੂੰ ਤੇਜ਼ ਬੁਖ਼ਾਰ"
+      },
+      {
+        "key": "selfHarm",
+        "concept": "SYMPTOM_SELF_HARM_TALK",
+        "label": "ਆਪਣੇ ਆਪ ਨੂੰ ਨੁਕਸਾਨ ਪਹੁੰਚਾਉਣ ਦੇ ਖ਼ਿਆਲ"
+      }
+    ],
+    "clarity": {
+      "gas": [
+        "ਜਲਣ",
+        "ਪੇਟ ਫੁੱਲਣਾ",
+        "ਛਾਤੀ ਵਿੱਚ ਭਾਰੀ ਦਬਾਅ ਵਾਲਾ ਦਰਦ"
+      ],
+      "sugar": [
+        "ਖੂਨ ਦੀ ਸ਼ੱਕਰ",
+        "ਮਿੱਠਾ ਸਵਾਦ ਜਾਂ ਖਾਣਾ",
+        "ਕੁਝ ਹੋਰ"
+      ],
+      "weakness": [
+        "ਸਾਰੇ ਸਰੀਰ ਵਿੱਚ ਥਕਾਵਟ",
+        "ਇੱਕ ਪਾਸੇ ਕਮਜ਼ੋਰੀ",
+        "ਕੁਝ ਹੋਰ"
+      ],
+      "heat": [
+        "ਗਰਮੀ ਮਹਿਸੂਸ ਹੋਣਾ",
+        "ਮਾਪਿਆ ਬੁਖ਼ਾਰ",
+        "ਜਲਣ ਮਹਿਸੂਸ ਹੋਣਾ"
+      ]
+    },
+    "yesNo": {
+      "yes": "ਹਾਂ",
+      "no": "ਨਹੀਂ",
+      "unknown": "ਪੱਕਾ ਨਹੀਂ"
+    }
+  },
+  "numberWords": [
+    "ਸਿਫ਼ਰ",
+    "ਇੱਕ",
+    "ਦੋ",
+    "ਤਿੰਨ",
+    "ਚਾਰ",
+    "ਪੰਜ",
+    "ਛੇ",
+    "ਸੱਤ",
+    "ਅੱਠ",
+    "ਨੌਂ",
+    "ਦਸ"
+  ],
+  "durationUnits": [
+    "ਮਿੰਟ",
+    "ਘੰਟਾ",
+    "ਦਿਨ",
+    "ਹਫ਼ਤਾ",
+    "ਮਹੀਨਾ"
+  ],
+  "ambiguousTerms": {
+    "gas": [
+      "gas",
+      "ਗੈਸ"
+    ],
+    "sugar": [
+      "sugar",
+      "ਸ਼ੂਗਰ",
+      "ਸ਼ੱਕਰ"
+    ],
+    "weakness": [
+      "weakness",
+      "ਕਮਜ਼ੋਰੀ",
+      "ਥਕਾਵਟ"
+    ],
+    "heat": [
+      "heat",
+      "ਗਰਮੀ",
+      "ਬੁਖ਼ਾਰ"
+    ]
+  }
 }
