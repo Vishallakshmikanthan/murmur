@@ -1,7 +1,20 @@
-import { AlertTriangle, ArrowLeft, CheckCircle2, Languages, UserRound } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowLeft,
+  CheckCircle2,
+  Code2,
+  Globe,
+  Languages,
+  Printer,
+  UserRound,
+  Volume2,
+} from "lucide-react";
+import { useState } from "react";
 
 import { Button } from "@/components/ui/button";
+import { DEMO_SCENARIOS, type DemoId } from "@/lib/murmur/demos";
 import { answerLabel, listUnclearFields } from "@/lib/murmur/flow";
+import { playUrgentAlertSound } from "@/lib/murmur/speech";
 import type { LanguagePack } from "@/lib/murmur/types";
 import type { IntakeAnswers, IntakeField } from "@/lib/murmur/types";
 
@@ -13,8 +26,12 @@ type DoctorSummaryProps = {
   redFlags: string[];
   demoTitle?: string;
   flowFields: IntakeField[];
+  interpreterNeeded?: boolean;
+  unsupportedDialectName?: string;
+  soundAlikeMedicines?: string[];
   onPickLanguage: (code: string) => void;
   onBackToPatient: () => void;
+  onLoadDemo?: (demoId: DemoId) => void;
 };
 
 const SUMMARY_FIELDS: IntakeField[] = [
@@ -39,9 +56,14 @@ export function DoctorSummary({
   redFlags,
   demoTitle,
   flowFields,
+  interpreterNeeded,
+  unsupportedDialectName,
+  soundAlikeMedicines,
   onPickLanguage,
   onBackToPatient,
+  onLoadDemo,
 }: DoctorSummaryProps) {
+  const [showCodes, setShowCodes] = useState(true);
   const unclear = listUnclearFields(answers, flowFields);
   const complaint = answers.complaint;
   const complaintText = typeof complaint?.value === "string" ? complaint.value : undefined;
@@ -56,9 +78,19 @@ export function DoctorSummary({
           <h1>{displayLanguage.ui.summary}</h1>
           {demoTitle ? <p className="demo-context">{demoTitle}</p> : null}
         </div>
-        <Button className="secondary-action" variant="outline" onClick={onBackToPatient}>
-          <ArrowLeft aria-hidden="true" /> {displayLanguage.ui.patient}
-        </Button>
+        <div className="doctor-actions">
+          <Button type="button" variant="outline" size="sm" onClick={() => setShowCodes((v) => !v)}>
+            <Code2 aria-hidden="true" />
+            <span>{showCodes ? "Hide codes" : "Show codes"}</span>
+          </Button>
+          <Button type="button" variant="outline" size="sm" onClick={() => window.print()}>
+            <Printer aria-hidden="true" />
+            <span>Print</span>
+          </Button>
+          <Button className="secondary-action" variant="outline" onClick={onBackToPatient}>
+            <ArrowLeft aria-hidden="true" /> {displayLanguage.ui.patient}
+          </Button>
+        </div>
       </div>
 
       <section className="summary-language-band" aria-label={displayLanguage.ui.language}>
@@ -67,19 +99,7 @@ export function DoctorSummary({
           <span>{displayLanguage.ui.language}</span>
         </div>
         <div className="summary-language-list">
-          {[
-            "en",
-            "hi",
-            "ta",
-            "te",
-            "kn",
-            "ml",
-            "bn",
-            "mr",
-            "gu",
-            "pa",
-            "ur",
-          ].map((code) => {
+          {["en", "hi", "ta", "te", "kn", "ml", "bn", "mr", "gu", "pa", "ur"].map((code) => {
             const option = getLanguageOption(code);
             if (!option) return null;
             return (
@@ -97,15 +117,61 @@ export function DoctorSummary({
         </div>
       </section>
 
+      {onLoadDemo ? (
+        <section className="doctor-demo-bar" aria-label={displayLanguage.ui.demo}>
+          <span className="doctor-demo-label">{displayLanguage.ui.demo}:</span>
+          <div className="summary-language-list">
+            {DEMO_SCENARIOS.map((demo) => (
+              <Button
+                key={demo.id}
+                variant={demoTitle === demo.title ? "default" : "outline"}
+                size="sm"
+                className="language-chip"
+                onClick={() => onLoadDemo(demo.id)}
+              >
+                {demo.title}
+              </Button>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
+      {interpreterNeeded ? (
+        <section className="interpreter-alert">
+          <Globe aria-hidden="true" />
+          <div>
+            <strong>Interpreter needed</strong>
+            <span>
+              {" "}
+              — Pictogram mode used
+              {unsupportedDialectName ? ` (${unsupportedDialectName})` : ""}
+            </span>
+          </div>
+        </section>
+      ) : null}
+
       {redFlags.length > 0 ? (
         <section className="summary-alert" aria-live="assertive">
           <div className="summary-alert-title">
             <AlertTriangle aria-hidden="true" />
             <h2>{displayLanguage.ui.redFlags}</h2>
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              className="alert-sound-btn"
+              onClick={() => playUrgentAlertSound()}
+            >
+              <Volume2 aria-hidden="true" />
+              <span>Alert sound</span>
+            </Button>
           </div>
           <ul>
             {redFlags.map((concept) => (
-              <li key={concept}>{getFlagLabel(concept, displayLanguage)}</li>
+              <li key={concept}>
+                {getFlagLabel(concept, displayLanguage)}
+                {showCodes ? <code className="concept-code">{concept}</code> : null}
+              </li>
             ))}
           </ul>
         </section>
@@ -139,6 +205,21 @@ export function DoctorSummary({
               <div className="summary-row-value">
                 <span>{label || displayLanguage.ui.unclear}</span>
                 {answer.needsStaff ? <small>{displayLanguage.ui.unclear}</small> : null}
+                {field === "medicines" && soundAlikeMedicines && soundAlikeMedicines.length > 0 ? (
+                  <small>
+                    Sound-alike medicine — confirm with patient ({soundAlikeMedicines.join(", ")})
+                  </small>
+                ) : null}
+                {answer.corrected ? <small>Corrected during read-back</small> : null}
+                {showCodes && answer.codes.length > 0 ? (
+                  <div className="concept-code-row">
+                    {answer.codes.map((code) => (
+                      <code key={code} className="concept-code">
+                        {code}
+                      </code>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             </article>
           );
@@ -146,7 +227,9 @@ export function DoctorSummary({
         {clarityText ? (
           <article className="summary-row">
             <div className="summary-row-label">{displayLanguage.questions.clarification}</div>
-            <div className="summary-row-value"><span>{clarityText}</span></div>
+            <div className="summary-row-value">
+              <span>{clarityText}</span>
+            </div>
           </article>
         ) : null}
       </section>
