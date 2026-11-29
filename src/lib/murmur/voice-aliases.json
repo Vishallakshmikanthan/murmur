@@ -1,0 +1,101 @@
+{
+  "en": {
+    "location": { "chest": ["chest", "chest area", "heart area"], "stomach": ["stomach", "abdomen", "tummy", "belly"], "head": ["head"], "back": ["back"] },
+    "duration": { "oneDay": ["today", "this morning", "since morning", "morning"], "severalDays": ["few days", "several days", "days"], "week": ["week", "weeks"], "month": ["month", "months"] },
+    "severity": { "mild": ["mild", "little pain", "a little"], "moderate": ["moderate", "medium", "some pain"], "strong": ["high", "very strong", "a lot", "strong"], "severe": ["very high", "severe", "extreme", "10 out of 10", "10/10"] },
+    "medicines": { "unknown": ["bp tablet", "bp tablets", "blood pressure tablet", "blood pressure tablets", "tablet", "tablets", "medicine"] },
+    "conditions": { "hypertension": ["bp", "blood pressure", "high bp", "high blood pressure"], "diabetes": ["diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["penicillin allergy", "allergic to penicillin", "penicillin"] },
+    "urgent": { "chestPressure": ["chest pressure", "heavy chest", "chest tightness", "tight chest"], "breathlessness": ["breathless", "shortness of breath", "trouble breathing"], "fainting": ["fainted", "nearly fainted", "passed out"], "faceDroop": ["face drooping", "face droop"], "slurredSpeech": ["slurred speech", "speech is slurred"], "oneSidedWeakness": ["weakness on one side", "one sided weakness"], "severeBleeding": ["heavy bleeding", "bleeding will not stop"], "pregnancyBleeding": ["bleeding while pregnant", "bleeding during pregnancy"], "infantFever": ["high fever in a baby", "high fever in an infant"], "selfHarm": ["hurt myself", "harm myself", "hurt yourself", "self harm"] }
+  },
+  "hi": {
+    "location": { "chest": ["छाती", "सीने", "chest", "heart area"], "stomach": ["पेट", "stomach", "tummy"], "head": ["सिर", "head"], "back": ["पीठ", "back"] },
+    "duration": { "oneDay": ["आज", "सुबह से", "आज सुबह", "today", "since morning"], "severalDays": ["दिन", "कुछ दिन", "days"], "week": ["हफ्ता", "सप्ताह", "week"], "month": ["महीना", "month"] },
+    "severity": { "mild": ["थोड़ा", "हल्का", "mild"], "moderate": ["मध्यम", "moderate"], "strong": ["तेज", "ज़्यादा", "high", "strong"], "severe": ["बहुत तेज", "बहुत ज़्यादा", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["बीपी की गोली", "बीपी की दवा", "bp tablet", "bp tablets", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["बीपी", "उच्च रक्तचाप", "blood pressure", "bp"], "diabetes": ["मधुमेह", "डायबिटीज", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["पेनिसिलिन", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["सीने में दबाव", "छाती में दबाव", "chest pressure", "heavy chest"], "breathlessness": ["सांस लेने में तकलीफ", "सांस फूलना", "shortness of breath"], "fainting": ["बेहोश", "fainted"], "faceDroop": ["चेहरा टेढ़ा", "face droop"], "slurredSpeech": ["लड़खड़ाती बोली", "slurred speech"], "oneSidedWeakness": ["एक तरफ कमजोरी", "one sided weakness"], "severeBleeding": ["बहुत खून बहना", "heavy bleeding"], "pregnancyBleeding": ["गर्भावस्था में खून", "bleeding during pregnancy"], "infantFever": ["शिशु को तेज बुखार", "high fever in an infant"], "selfHarm": ["खुद को नुकसान", "self harm"] }
+  },
+  "ta": {
+    "location": { "chest": ["மார்பு", "மார்பில்", "chest", "heart area"], "stomach": ["வயிறு", "வயிற்றில்", "stomach", "tummy"], "head": ["தலை", "head"], "back": ["முதுகு", "back"] },
+    "duration": { "oneDay": ["இன்று", "காலை முதல்", "today", "since morning"], "severalDays": ["நாட்கள்", "சில நாட்கள்", "days"], "week": ["வாரம்", "week"], "month": ["மாதம்", "month"] },
+    "severity": { "mild": ["சிறிது", "mild"], "moderate": ["ஓரளவு", "moderate"], "strong": ["அதிகம்", "high", "strong"], "severe": ["மிக அதிகம்", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["பிபி மாத்திரை", "பிபி மாத்திரைகள்", "bp tablet", "bp tablets", "மாத்திரை", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["ரத்த அழுத்தம்", "பிபி", "blood pressure", "bp"], "diabetes": ["நீரிழிவு", "சர்க்கரை நோய்", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["பெனிசிலின்", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["மார்பு அழுத்தம்", "நெஞ்சு அழுத்தம்", "chest pressure", "heavy chest"], "breathlessness": ["மூச்சுத் திணறல்", "மூச்சு விட சிரமம்", "shortness of breath"], "fainting": ["மயக்கம்", "fainted"], "faceDroop": ["முகம் சாய்வு", "face droop"], "slurredSpeech": ["குழறிய பேச்சு", "slurred speech"], "oneSidedWeakness": ["ஒருபக்க பலவீனம்", "one sided weakness"], "severeBleeding": ["அதிக இரத்தப்போக்கு", "heavy bleeding"], "pregnancyBleeding": ["கர்ப்பத்தில் இரத்தப்போக்கு", "bleeding during pregnancy"], "infantFever": ["குழந்தைக்கு அதிக காய்ச்சல்", "high fever in an infant"], "selfHarm": ["உங்களை காயப்படுத்த", "self harm"] }
+  },
+  "te": {
+    "location": { "chest": ["ఛాతీ", "గుండె దగ్గర", "chest", "heart area"], "stomach": ["కడుపు", "పొట్ట", "stomach", "tummy"], "head": ["తల", "head"], "back": ["వీపు", "back"] },
+    "duration": { "oneDay": ["ఈరోజు", "ఉదయం నుండి", "today", "since morning"], "severalDays": ["రోజులు", "కొన్ని రోజులు", "days"], "week": ["వారం", "week"], "month": ["నెల", "month"] },
+    "severity": { "mild": ["కొద్దిగా", "mild"], "moderate": ["మధ్యస్థం", "moderate"], "strong": ["ఎక్కువ", "high", "strong"], "severe": ["చాలా ఎక్కువ", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["బీపీ మాత్రలు", "బీపీ మందు", "bp tablet", "bp tablets", "మాత్రలు", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["బీపీ", "రక్తపోటు", "blood pressure", "bp"], "diabetes": ["మధుమేహం", "డయాబెటిస్", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["పెనిసిలిన్", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["ఛాతీ ఒత్తిడి", "ఛాతీలో బరువు", "chest pressure", "heavy chest"], "breathlessness": ["శ్వాస తీసుకోవడంలో ఇబ్బంది", "ఊపిరి ఆడకపోవడం", "shortness of breath"], "fainting": ["మూర్ఛ", "fainted"], "faceDroop": ["ముఖం వంకర", "face droop"], "slurredSpeech": ["మాట తడబడటం", "slurred speech"], "oneSidedWeakness": ["ఒకవైపు బలహీనత", "one sided weakness"], "severeBleeding": ["తీవ్ర రక్తస్రావం", "heavy bleeding"], "pregnancyBleeding": ["గర్భధారణలో రక్తస్రావం", "bleeding during pregnancy"], "infantFever": ["శిశువుకు అధిక జ్వరం", "high fever in an infant"], "selfHarm": ["మిమ్మల్ని గాయపరచడం", "self harm"] }
+  },
+  "kn": {
+    "location": { "chest": ["ಎದೆ", "ಎದೆ ಭಾಗ", "chest", "heart area"], "stomach": ["ಹೊಟ್ಟೆ", "stomach", "tummy"], "head": ["ತಲೆ", "head"], "back": ["ಬೆನ್ನು", "back"] },
+    "duration": { "oneDay": ["ಇಂದು", "ಬೆಳಗ್ಗಿನಿಂದ", "today", "since morning"], "severalDays": ["ದಿನಗಳು", "ಕೆಲವು ದಿನಗಳು", "days"], "week": ["ವಾರ", "week"], "month": ["ತಿಂಗಳು", "month"] },
+    "severity": { "mild": ["ಸ್ವಲ್ಪ", "mild"], "moderate": ["ಮಧ್ಯಮ", "moderate"], "strong": ["ಹೆಚ್ಚು", "high", "strong"], "severe": ["ತುಂಬಾ ಹೆಚ್ಚು", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["ಬಿಪಿ ಮಾತ್ರೆ", "ಬಿಪಿ ಔಷಧಿ", "bp tablet", "bp tablets", "ಮಾತ್ರೆ", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["ಬಿಪಿ", "ರಕ್ತದೊತ್ತಡ", "blood pressure", "bp"], "diabetes": ["ಮಧುಮೇಹ", "ಸಕ್ಕರೆ ಕಾಯಿಲೆ", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["ಪೆನಿಸಿಲಿನ್", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["ಎದೆ ಒತ್ತಡ", "ಎದೆ ಭಾರ", "chest pressure", "heavy chest"], "breathlessness": ["ಉಸಿರಾಟದ ತೊಂದರೆ", "ಉಸಿರಾಡಲು ಕಷ್ಟ", "shortness of breath"], "fainting": ["ಮೂರ್ಛೆ", "fainted"], "faceDroop": ["ಮುಖ ವಕ್ರ", "face droop"], "slurredSpeech": ["ತೊದಲುವ ಮಾತು", "slurred speech"], "oneSidedWeakness": ["ಒಂದು ಬದಿಯ ದುರ್ಬಲತೆ", "one sided weakness"], "severeBleeding": ["ತೀವ್ರ ರಕ್ತಸ್ರಾವ", "heavy bleeding"], "pregnancyBleeding": ["ಗರ್ಭಾವಸ್ಥೆಯಲ್ಲಿ ರಕ್ತಸ್ರಾವ", "bleeding during pregnancy"], "infantFever": ["ಮಗುವಿಗೆ ಹೆಚ್ಚು ಜ್ವರ", "high fever in an infant"], "selfHarm": ["ನಿಮಗೆ ಹಾನಿ", "self harm"] }
+  },
+  "ml": {
+    "location": { "chest": ["നെഞ്ച്", "നെഞ്ചിൽ", "chest", "heart area"], "stomach": ["വയർ", "വയറ്റിൽ", "stomach", "tummy"], "head": ["തല", "head"], "back": ["പുറം", "മുതുക്", "back"] },
+    "duration": { "oneDay": ["ഇന്ന്", "രാവിലെ മുതൽ", "today", "since morning"], "severalDays": ["ദിവസങ്ങൾ", "കുറച്ച് ദിവസങ്ങൾ", "days"], "week": ["ആഴ്ച", "week"], "month": ["മാസം", "month"] },
+    "severity": { "mild": ["അൽപ്പം", "mild"], "moderate": ["മിതമായ", "moderate"], "strong": ["കൂടുതൽ", "high", "strong"], "severe": ["വളരെ കൂടുതൽ", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["ബിപി ഗുളിക", "ബിപി മരുന്ന്", "bp tablet", "bp tablets", "ഗുളിക", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["ബിപി", "രക്തസമ്മർദ്ദം", "blood pressure", "bp"], "diabetes": ["പ്രമേഹം", "ഷുഗർ", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["പെനിസിലിൻ", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["നെഞ്ചിൽ സമ്മർദ്ദം", "നെഞ്ച് ഭാരം", "chest pressure", "heavy chest"], "breathlessness": ["ശ്വാസതടസ്സം", "ശ്വസിക്കാൻ ബുദ്ധിമുട്ട്", "shortness of breath"], "fainting": ["ബോധക്ഷയം", "fainted"], "faceDroop": ["മുഖം കോടുക", "face droop"], "slurredSpeech": ["വാക്ക് കുഴയുക", "slurred speech"], "oneSidedWeakness": ["ഒരു വശത്ത് ബലഹീനത", "one sided weakness"], "severeBleeding": ["കനത്ത രക്തസ്രാവം", "heavy bleeding"], "pregnancyBleeding": ["ഗർഭകാല രക്തസ്രാവം", "bleeding during pregnancy"], "infantFever": ["കുഞ്ഞിന് ഉയർന്ന പനി", "high fever in an infant"], "selfHarm": ["സ്വയം ഉപദ്രവിക്കുക", "self harm"] }
+  },
+  "bn": {
+    "location": { "chest": ["বুক", "বুকে", "chest", "heart area"], "stomach": ["পেট", "stomach", "tummy"], "head": ["মাথা", "head"], "back": ["পিঠ", "back"] },
+    "duration": { "oneDay": ["আজ", "সকাল থেকে", "আজ সকালে", "today", "since morning"], "severalDays": ["দিন", "কয়েক দিন", "days"], "week": ["সপ্তাহ", "week"], "month": ["মাস", "month"] },
+    "severity": { "mild": ["অল্প", "mild"], "moderate": ["মাঝারি", "moderate"], "strong": ["বেশি", "high", "strong"], "severe": ["খুব বেশি", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["বিপি ট্যাবলেট", "বিপির ওষুধ", "bp tablet", "bp tablets", "ট্যাবলেট", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["বিপি", "উচ্চ রক্তচাপ", "blood pressure", "bp"], "diabetes": ["ডায়াবেটিস", "মধুমেহ", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["পেনিসিলিন", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["বুকে চাপ", "বুক ভার", "chest pressure", "heavy chest"], "breathlessness": ["শ্বাসকষ্ট", "শ্বাস নিতে কষ্ট", "shortness of breath"], "fainting": ["অজ্ঞান", "fainted"], "faceDroop": ["মুখ বেঁকে যাওয়া", "face droop"], "slurredSpeech": ["জড়ানো কথা", "slurred speech"], "oneSidedWeakness": ["এক পাশে দুর্বলতা", "one sided weakness"], "severeBleeding": ["অতিরিক্ত রক্তপাত", "heavy bleeding"], "pregnancyBleeding": ["গর্ভাবস্থায় রক্তপাত", "bleeding during pregnancy"], "infantFever": ["শিশুর উচ্চ জ্বর", "high fever in an infant"], "selfHarm": ["নিজেকে আঘাত", "self harm"] }
+  },
+  "mr": {
+    "location": { "chest": ["छाती", "chest", "heart area"], "stomach": ["पोट", "उदर", "stomach", "tummy"], "head": ["डोके", "head"], "back": ["पाठ", "back"] },
+    "duration": { "oneDay": ["आज", "सकाळपासून", "today", "since morning"], "severalDays": ["दिवस", "काही दिवस", "days"], "week": ["आठवडा", "week"], "month": ["महिना", "month"] },
+    "severity": { "mild": ["थोडे", "mild"], "moderate": ["मध्यम", "moderate"], "strong": ["जास्त", "high", "strong"], "severe": ["खूप जास्त", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["बीपीची गोळी", "बीपीची औषधे", "bp tablet", "bp tablets", "गोळी", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["बीपी", "रक्तदाब", "blood pressure", "bp"], "diabetes": ["मधुमेह", "डायबिटीज", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["पेनिसिलिन", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["छातीत दाब", "छाती जड", "chest pressure", "heavy chest"], "breathlessness": ["श्वास घेण्यास त्रास", "धाप लागणे", "shortness of breath"], "fainting": ["बेशुद्ध", "fainted"], "faceDroop": ["चेहरा वाकडा", "face droop"], "slurredSpeech": ["अस्पष्ट बोलणे", "slurred speech"], "oneSidedWeakness": ["एका बाजूला अशक्तपणा", "one sided weakness"], "severeBleeding": ["जास्त रक्तस्राव", "heavy bleeding"], "pregnancyBleeding": ["गर्भधारणेत रक्तस्राव", "bleeding during pregnancy"], "infantFever": ["बाळाला जास्त ताप", "high fever in an infant"], "selfHarm": ["स्वतःला इजा", "self harm"] }
+  },
+  "gu": {
+    "location": { "chest": ["છાતી", "છાતીમાં", "chest", "heart area"], "stomach": ["પેટ", "stomach", "tummy"], "head": ["માથું", "head"], "back": ["પીઠ", "back"] },
+    "duration": { "oneDay": ["આજે", "સવારથી", "today", "since morning"], "severalDays": ["દિવસો", "થોડા દિવસો", "days"], "week": ["અઠવાડિયું", "week"], "month": ["મહિનો", "month"] },
+    "severity": { "mild": ["થોડું", "mild"], "moderate": ["મધ્યમ", "moderate"], "strong": ["વધારે", "high", "strong"], "severe": ["ખૂબ વધારે", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["બીપીની ગોળી", "બીપીની દવા", "bp tablet", "bp tablets", "ગોળી", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["બીપી", "રક્તચાપ", "blood pressure", "bp"], "diabetes": ["ડાયાબિટીસ", "મધુપ્રમેહ", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["પેનિસિલિન", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["છાતીમાં દબાણ", "છાતી ભારે", "chest pressure", "heavy chest"], "breathlessness": ["શ્વાસ લેવામાં તકલીફ", "શ્વાસ ચઢવો", "shortness of breath"], "fainting": ["બેભાન", "fainted"], "faceDroop": ["ચહેરો વાંકું", "face droop"], "slurredSpeech": ["અસ્પષ્ટ બોલવું", "slurred speech"], "oneSidedWeakness": ["એક બાજુ નબળાઈ", "one sided weakness"], "severeBleeding": ["વધુ રક્તસ્ત્રાવ", "heavy bleeding"], "pregnancyBleeding": ["ગર્ભાવસ્થામાં રક્તસ્ત્રાવ", "bleeding during pregnancy"], "infantFever": ["બાળકને ઊંચો તાવ", "high fever in an infant"], "selfHarm": ["પોતાને નુકસાન", "self harm"] }
+  },
+  "pa": {
+    "location": { "chest": ["ਛਾਤੀ", "ਛਾਤੀ ਵਿੱਚ", "chest", "heart area"], "stomach": ["ਢਿੱਡ", "ਪੇਟ", "stomach", "tummy"], "head": ["ਸਿਰ", "head"], "back": ["ਪਿੱਠ", "back"] },
+    "duration": { "oneDay": ["ਅੱਜ", "ਸਵੇਰ ਤੋਂ", "today", "since morning"], "severalDays": ["ਦਿਨ", "ਕੁਝ ਦਿਨ", "days"], "week": ["ਹਫ਼ਤਾ", "week"], "month": ["ਮਹੀਨਾ", "month"] },
+    "severity": { "mild": ["ਥੋੜ੍ਹਾ", "mild"], "moderate": ["ਦਰਮਿਆਨਾ", "moderate"], "strong": ["ਜ਼ਿਆਦਾ", "high", "strong"], "severe": ["ਬਹੁਤ ਜ਼ਿਆਦਾ", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["ਬੀਪੀ ਦੀ ਗੋਲੀ", "ਬੀਪੀ ਦੀ ਦਵਾਈ", "bp tablet", "bp tablets", "ਗੋਲੀ", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["ਬੀਪੀ", "ਬਲੱਡ ਪ੍ਰੈਸ਼ਰ", "blood pressure", "bp"], "diabetes": ["ਸ਼ੂਗਰ", "ਡਾਇਬਟੀਜ਼", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["ਪੈਨਿਸਿਲਿਨ", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["ਛਾਤੀ ਵਿੱਚ ਦਬਾਅ", "ਛਾਤੀ ਭਾਰੀ", "chest pressure", "heavy chest"], "breathlessness": ["ਸਾਹ ਲੈਣ ਵਿੱਚ ਦਿੱਕਤ", "ਸਾਹ ਚੜ੍ਹਨਾ", "shortness of breath"], "fainting": ["ਬੇਹੋਸ਼", "fainted"], "faceDroop": ["ਚਿਹਰਾ ਢਲਕਣਾ", "face droop"], "slurredSpeech": ["ਤੁਤਲਾਉਣਾ", "slurred speech"], "oneSidedWeakness": ["ਇੱਕ ਪਾਸੇ ਕਮਜ਼ੋਰੀ", "one sided weakness"], "severeBleeding": ["ਜ਼ਿਆਦਾ ਖੂਨ ਵਗਣਾ", "heavy bleeding"], "pregnancyBleeding": ["ਗਰਭ ਅਵਸਥਾ ਵਿੱਚ ਖੂਨ", "bleeding during pregnancy"], "infantFever": ["ਬੱਚੇ ਨੂੰ ਤੇਜ਼ ਬੁਖਾਰ", "high fever in an infant"], "selfHarm": ["ਆਪਣੇ ਆਪ ਨੂੰ ਨੁਕਸਾਨ", "self harm"] }
+  },
+  "ur": {
+    "location": { "chest": ["سینہ", "سینے میں", "chest", "heart area"], "stomach": ["پیٹ", "stomach", "tummy"], "head": ["سر", "head"], "back": ["کمر", "پیٹھ", "back"] },
+    "duration": { "oneDay": ["آج", "صبح سے", "today", "since morning"], "severalDays": ["دن", "چند دن", "days"], "week": ["ہفتہ", "week"], "month": ["مہینہ", "month"] },
+    "severity": { "mild": ["ہلکا", "mild"], "moderate": ["درمیانہ", "moderate"], "strong": ["زیادہ", "high", "strong"], "severe": ["بہت زیادہ", "very high", "severe", "10/10"] },
+    "medicines": { "unknown": ["بی پی کی گولی", "بی پی کی دوا", "bp tablet", "bp tablets", "گولی", "tablet", "medicine"] },
+    "conditions": { "hypertension": ["بی پی", "بلڈ پریشر", "blood pressure", "bp"], "diabetes": ["ذیابیطس", "شوگر", "diabetes", "diabetic"] },
+    "allergies": { "penicillin": ["پینسلین", "penicillin allergy", "allergic to penicillin"] },
+    "urgent": { "chestPressure": ["سینے میں دباؤ", "سینہ بھاری", "chest pressure", "heavy chest"], "breathlessness": ["سانس میں دشواری", "سانس پھولنا", "shortness of breath"], "fainting": ["بے ہوش", "fainted"], "faceDroop": ["چہرہ ٹیڑھا", "face droop"], "slurredSpeech": ["لڑکھڑاتی گفتگو", "slurred speech"], "oneSidedWeakness": ["ایک طرف کمزوری", "one sided weakness"], "severeBleeding": ["زیادہ خون بہنا", "heavy bleeding"], "pregnancyBleeding": ["حمل میں خون", "bleeding during pregnancy"], "infantFever": ["بچے کو تیز بخار", "high fever in an infant"], "selfHarm": ["خود کو نقصان", "self harm"] }
+  }
+}

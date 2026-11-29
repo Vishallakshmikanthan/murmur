@@ -32,3 +32,6 @@ use the editor.
 ## Murmur architecture
 
 - Keep language-specific question content, choices, and term mappings in JSON packs; run shared safety logic only on coded concepts so languages never fork safety behavior.
+- Keep patient sessions in memory and use same-origin BroadcastChannel only for prototype clinician split-view sync; this avoids introducing a patient-data backend.
+- Build offline support with guarded vite-plugin-pwa generation and never register an app-shell worker in dev, Lovable previews, or embedded views; this prevents stale preview content.
+- Keep QR/ABHA and FHIR/EMR handoff as local demonstrations until verified clinic integrations exist; this avoids implying real patient identity or hospital connectivity.
