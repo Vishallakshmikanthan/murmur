@@ -1,4 +1,6 @@
-- [x] Create shared coded intake logic and all 11 JSON language packs.
-- [x] Build the patient intake, scripted demos, and doctor handover screen.
-- [x] Verify the safety tests, home page metadata, and live preview.
-- [x] Commit the completed prototype changes.
+- [ ] Complete the full Murmur feature blueprint as a prototype, using the existing coded safety core and JSON language packs.
+- [ ] Add voice-first multi-answer capture, confirmation, language switching, speaker handoff, retry ladder, and unsupported-dialect support.
+- [ ] Finish accessibility, body-map, conditional safety questions, read-back editing, urgent escalation, and clean patient reset.
+- [ ] Add clinician summary provenance, alerts, language switching, live split-view sync, print/copy, and structured JSON/FHIR export.
+- [ ] Add offline-ready app shell and a safe QR/ABHA onboarding demonstration without claiming a live hospital connection.
+- [ ] Test safety, voice parsing, session reset, exports, and the complete patient-to-clinician flow; check the preview and commit.
