@@ -92,6 +92,10 @@ export type IntakeAnswer = {
   needsStaff?: boolean;
   confidence?: number;
   corrected?: boolean;
+  numericValue?: number;
+  numericScale?: number;
+  numericUnit?: "day";
+  soundAlike?: boolean;
 };
 
 export type IntakeAnswers = Partial<Record<IntakeField, IntakeAnswer>>;

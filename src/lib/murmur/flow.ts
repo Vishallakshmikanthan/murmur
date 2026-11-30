@@ -21,6 +21,10 @@ export function getFlowFields(age: string | undefined, sex: string | undefined):
   return fields;
 }
 
+export function getUrgentOptions(age: string | undefined, pack: LanguagePack) {
+  return pack.options.urgent.filter((option) => option.key !== "infantFever" || age === "infant");
+}
+
 export function resolveAmbiguousTerm(text: string, pack: LanguagePack): string | undefined {
   const normalized = text.toLocaleLowerCase().trim();
   for (const [key, variants] of Object.entries(pack.ambiguousTerms)) {
@@ -116,7 +120,7 @@ export function makeAnswer(
   field: IntakeField,
   value: string | string[],
   pack: LanguagePack,
-  additions: Partial<Pick<IntakeAnswer, "needsStaff" | "confidence" | "corrected">> = {},
+  additions: Partial<Pick<IntakeAnswer, "needsStaff" | "confidence" | "corrected" | "numericValue" | "numericScale" | "numericUnit" | "soundAlike">> = {},
 ): IntakeAnswer {
   return { value, codes: conceptsForAnswer(field, value, pack), ...additions };
 }
@@ -137,13 +141,21 @@ export function answerLabel(
     }
     return answer.value.join(", ");
   }
+  const numericSuffix =
+    answer.numericValue === undefined
+      ? ""
+      : answer.numericScale === 10
+        ? ` (${answer.numericValue}/10)`
+        : answer.numericUnit === "day"
+          ? ` (${answer.numericValue} ${answer.numericValue === 1 ? "day" : "days"})`
+          : "";
   const optionList = (
     field === "pregnancy"
       ? pack.options.yesNo
       : pack.options[field as keyof LanguagePack["options"]]
   ) as Record<string, string> | undefined;
   if (optionList && !Array.isArray(optionList) && answer.value in optionList) {
-    return optionList[answer.value];
+    return `${optionList[answer.value]}${numericSuffix}`;
   }
   if (field === "clarification" && answer.context) {
     const index = Number(answer.value);
@@ -159,7 +171,10 @@ export function answerLabel(
 }
 
 export function listUnclearFields(answers: IntakeAnswers, fields: IntakeField[]): IntakeField[] {
-  return fields.filter((field) => !answers[field] || answers[field]?.needsStaff);
+  return fields.filter((field) => {
+    const answer = answers[field];
+    return !answer || answer.needsStaff === true || (answer.confidence !== undefined && answer.confidence < 0.72);
+  });
 }
 
 export function responseWasCorrected(answers: IntakeAnswers): boolean {
