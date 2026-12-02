@@ -6,6 +6,7 @@ export type SpeakerChange = {
 };
 
 export type IntakeSessionState = {
+  capturedAt: string;
   sourceLanguageCode: string;
   currentLanguageCode: string;
   answers: IntakeAnswers;
@@ -22,6 +23,7 @@ export type IntakeSessionState = {
 
 export function createEmptyIntakeSession(): IntakeSessionState {
   return {
+    capturedAt: new Date().toISOString(),
     sourceLanguageCode: "en",
     currentLanguageCode: "en",
     answers: {},

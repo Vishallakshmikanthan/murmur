@@ -3,6 +3,9 @@ import {
   ArrowLeft,
   CheckCircle2,
   Code2,
+  Copy,
+  Download,
+  FileJson,
   Globe,
   Languages,
   Printer,
@@ -15,6 +18,8 @@ import { Button } from "@/components/ui/button";
 import { DEMO_SCENARIOS, type DemoId } from "@/lib/murmur/demos";
 import { answerLabel, listUnclearFields } from "@/lib/murmur/flow";
 import { playUrgentAlertSound } from "@/lib/murmur/speech";
+import { buildFhirBundle, buildPatientSummaryText, downloadJsonFile } from "@/lib/murmur/export";
+import type { SpeakerChange } from "@/lib/murmur/session";
 import type { LanguagePack } from "@/lib/murmur/types";
 import type { IntakeAnswers, IntakeField } from "@/lib/murmur/types";
 
@@ -29,6 +34,10 @@ type DoctorSummaryProps = {
   interpreterNeeded?: boolean;
   unsupportedDialectName?: string;
   soundAlikeMedicines?: string[];
+  capturedAt?: string;
+  redFlaggedAt?: string;
+  speakerChanges?: SpeakerChange[];
+  liveReadOnly?: boolean;
   onPickLanguage: (code: string) => void;
   onBackToPatient: () => void;
   onLoadDemo?: (demoId: DemoId) => void;
@@ -59,16 +68,49 @@ export function DoctorSummary({
   interpreterNeeded,
   unsupportedDialectName,
   soundAlikeMedicines,
+  capturedAt,
+  redFlaggedAt,
+  speakerChanges = [],
+  liveReadOnly = false,
   onPickLanguage,
   onBackToPatient,
   onLoadDemo,
 }: DoctorSummaryProps) {
   const [showCodes, setShowCodes] = useState(true);
+  const [copyStatus, setCopyStatus] = useState("");
   const unclear = listUnclearFields(answers, flowFields);
   const complaint = answers.complaint;
   const complaintText = typeof complaint?.value === "string" ? complaint.value : undefined;
   const clarification = answers.clarification;
   const clarityText = answerLabel("clarification", clarification, displayLanguage);
+  const timestamp = capturedAt ?? new Date().toISOString();
+  const formattedTimestamp = new Intl.DateTimeFormat(displayLanguage.code, {
+    dateStyle: "medium",
+    timeStyle: "short",
+  }).format(new Date(timestamp));
+  const bundle = buildFhirBundle(answers, timestamp);
+
+  const copyToClipboard = async (value: string, label: string) => {
+    try {
+      if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const field = document.createElement("textarea");
+        field.value = value;
+        field.setAttribute("readonly", "true");
+        field.style.position = "fixed";
+        field.style.opacity = "0";
+        document.body.append(field);
+        field.select();
+        const copied = document.execCommand("copy");
+        field.remove();
+        if (!copied) throw new Error("Clipboard unavailable");
+      }
+      setCopyStatus(`${label} copied`);
+    } catch {
+      setCopyStatus("Copy unavailable on this device");
+    }
+  };
 
   return (
     <main className="murmur-main doctor-main" dir={displayLanguage.direction}>
@@ -77,6 +119,8 @@ export function DoctorSummary({
           <p className="eyebrow">{displayLanguage.ui.patientReported}</p>
           <h1>{displayLanguage.ui.summary}</h1>
           {demoTitle ? <p className="demo-context">{demoTitle}</p> : null}
+          {liveReadOnly ? <p className="live-sync-label">Live patient session</p> : null}
+          <p className="summary-captured-at">Captured · {formattedTimestamp}</p>
         </div>
         <div className="doctor-actions">
           <Button type="button" variant="outline" size="sm" onClick={() => setShowCodes((v) => !v)}>
@@ -87,9 +131,42 @@ export function DoctorSummary({
             <Printer aria-hidden="true" />
             <span>Print</span>
           </Button>
-          <Button className="secondary-action" variant="outline" onClick={onBackToPatient}>
-            <ArrowLeft aria-hidden="true" /> {displayLanguage.ui.patient}
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => void copyToClipboard(buildPatientSummaryText(answers, displayLanguage, timestamp), "Summary")}
+          >
+            <Copy aria-hidden="true" />
+            <span>Copy summary</span>
           </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => void copyToClipboard(JSON.stringify(bundle, null, 2), "FHIR JSON")}
+          >
+            <FileJson aria-hidden="true" />
+            <span>Copy FHIR JSON</span>
+          </Button>
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => downloadJsonFile("murmur-fhir-bundle.json", bundle)}
+          >
+            <Download aria-hidden="true" />
+            <span>Download FHIR</span>
+          </Button>
+          {!liveReadOnly ? (
+            <Button className="secondary-action" variant="outline" onClick={onBackToPatient}>
+              <ArrowLeft aria-hidden="true" /> {displayLanguage.ui.patient}
+            </Button>
+          ) : null}
+          {copyStatus ? <span className="copy-status" role="status">{copyStatus}</span> : null}
+          {liveReadOnly ? null : (
+            <span className="export-note">Local prototype export · no hospital system connected</span>
+          )}
         </div>
       </div>
 
@@ -174,6 +251,9 @@ export function DoctorSummary({
               </li>
             ))}
           </ul>
+          <p className="red-flag-time">
+            Flagged · {redFlaggedAt ? new Date(redFlaggedAt).toLocaleString() : formattedTimestamp}
+          </p>
         </section>
       ) : (
         <section className="summary-status">
@@ -233,6 +313,20 @@ export function DoctorSummary({
           </article>
         ) : null}
       </section>
+
+      {speakerChanges.length > 0 ? (
+        <section className="speaker-history" aria-label="Speaker handoffs">
+          <h2>Speaker handoffs</h2>
+          <ul>
+            {speakerChanges.map((change, index) => (
+              <li key={`${change.at}-${index}`}>
+                {change.speaker === "helper" ? "A helper took over" : "The patient resumed speaking"}
+                <time dateTime={change.at}> · {new Date(change.at).toLocaleTimeString()}</time>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <section className="unclear-section">
         <h2>{displayLanguage.ui.unclear}</h2>

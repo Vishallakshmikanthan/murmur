@@ -74,7 +74,7 @@ function answerWithCodes(
   value: string | string[],
   pack: LanguagePack,
   codes: string[],
-  additions: { confidence?: number; needsStaff?: boolean; numericValue?: number; numericScale?: number; numericUnit?: "day" } = {},
+  additions: { confidence?: number; needsStaff?: boolean; numericValue?: number; numericScale?: number; numericUnit?: "day"; soundAlike?: boolean } = {},
 ) {
   const answer = makeAnswer(field, value, pack, additions);
   return { ...answer, codes };
@@ -129,7 +129,7 @@ export function extractStructuredAnswers(
   if (medicine) {
     write("medicines", answerWithCodes("medicines", medicine.matchedName, pack, ["MEDICINE_REPORTED"], {
       confidence: medicine.confidence,
-      ...(medicine.soundAlike ? { needsStaff: true } : {}),
+      ...(medicine.soundAlike ? { needsStaff: true, soundAlike: true } : {}),
     }));
   } else {
     const unknownMedicine = getAliases(pack, "medicines").unknown ?? [];

@@ -8,9 +8,11 @@ import {
   Languages,
   Mic,
   MicOff,
+  MonitorUp,
   PhoneCall,
   Pill,
   Play,
+  QrCode,
   RotateCcw,
   ShieldCheck,
   Sparkles,
@@ -24,6 +26,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { BodyMap } from "@/components/murmur/BodyMap";
 import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { DEMO_SCENARIOS, type DemoId } from "@/lib/murmur/demos";
 import {
@@ -31,10 +40,13 @@ import {
   clarificationConcept,
   getActiveRedFlags,
   getFlowFields,
+  getUrgentOptions,
   makeAnswer,
   resolveAmbiguousTerm,
 } from "@/lib/murmur/flow";
 import { LANGUAGE_PACKS, getLanguagePack } from "@/lib/murmur/languages";
+import { extractStructuredAnswers, matchMedicineMention } from "@/lib/murmur/extract";
+import { createEmptyIntakeSession, type IntakeSessionState } from "@/lib/murmur/session";
 import {
   isAffirmative,
   isNegative,
@@ -46,23 +58,13 @@ import {
   stopSpeaking,
 } from "@/lib/murmur/speech";
 import type { IntakeAnswer, IntakeAnswers, IntakeField, LanguagePack } from "@/lib/murmur/types";
-
-export type IntakeSessionState = {
-  sourceLanguageCode: string;
-  currentLanguageCode: string;
-  answers: IntakeAnswers;
-  redFlags: string[];
-  interpreterNeeded: boolean;
-  unsupportedDialectName?: string;
-  soundAlikeMedicines: string[];
-  demoTitle?: string;
-  translatedComplaint?: string;
-};
+import { QRCodeSVG } from "qrcode.react";
 
 type PatientIntakeProps = {
   session: IntakeSessionState;
   onUpdateSession: (next: IntakeSessionState) => void;
   onOpenDoctor: () => void;
+  onOpenLiveDoctor: () => void;
   onLoadDemo: (demoId: DemoId) => void;
 };
 
@@ -74,6 +76,7 @@ type PendingConfirm = {
   displayLabel: string;
   extraClarifyTerm?: string;
   soundAlikeMed?: string;
+  autoAnswers?: Partial<IntakeAnswers>;
 };
 
 type SpeechRecInstance = {
@@ -91,6 +94,35 @@ type SpeechRecInstance = {
 type SpeechRecognitionEventLike = {
   results: ArrayLike<ArrayLike<{ transcript: string; confidence: number }> & { isFinal?: boolean }>;
 };
+
+type VoiceOrbProps = {
+  label: string;
+  listening: boolean;
+  speaking: boolean;
+  thinking?: boolean;
+  onClick: () => void;
+};
+
+function VoiceOrb({ label, listening, speaking, thinking = false, onClick }: VoiceOrbProps) {
+  const stateClass = listening ? "voice-orb-listening" : speaking ? "voice-orb-speaking" : thinking ? "voice-orb-thinking" : "";
+  return (
+    <Button
+      type="button"
+      variant="ghost"
+      className={`mic-hero-btn voice-orb ${stateClass}`}
+      onClick={onClick}
+      aria-label={label}
+      aria-pressed={listening}
+    >
+      {listening ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
+      <span className="sr-only">{label}</span>
+    </Button>
+  );
+}
+
+function hapticTap(): void {
+  if (typeof navigator !== "undefined") navigator.vibrate?.(12);
+}
 
 const VOICE_SAMPLES_BY_LANG: Record<string, Record<string, string[]>> = {
   en: {
@@ -143,6 +175,7 @@ export function PatientIntake({
   session,
   onUpdateSession,
   onOpenDoctor,
+  onOpenLiveDoctor,
   onLoadDemo,
 }: PatientIntakeProps) {
   const pack = useMemo(
@@ -170,6 +203,8 @@ export function PatientIntake({
   const [pictogramMode, setPictogramMode] = useState(false);
   const [dialectInput, setDialectInput] = useState("");
   const [showDialectBox, setShowDialectBox] = useState(false);
+  const [qrDialogOpen, setQrDialogOpen] = useState(false);
+  const [qrValue, setQrValue] = useState("");
   const [activeWalkthrough, setActiveWalkthrough] = useState<{
     demoId: DemoId;
     step: number;
