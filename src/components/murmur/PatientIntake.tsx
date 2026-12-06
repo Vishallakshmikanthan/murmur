@@ -339,22 +339,32 @@ export function PatientIntake({
   ]);
 
   const commitAnswer = useCallback(
-    (field: IntakeField, answer: IntakeAnswer, soundAlikeMed?: string, extraTerm?: string) => {
+    (
+      field: IntakeField,
+      answer: IntakeAnswer,
+      soundAlikeMed?: string,
+      extraTerm?: string,
+      autoAnswers: Partial<IntakeAnswers> = {},
+    ) => {
       const nextAnswers: IntakeAnswers = {
         ...session.answers,
+        ...autoAnswers,
         [field]: answer,
       };
       const redFlags = getActiveRedFlags(nextAnswers);
-      const nextSoundAlikes =
-        soundAlikeMed && !session.soundAlikeMedicines.includes(soundAlikeMed)
-          ? [...session.soundAlikeMedicines, soundAlikeMed]
-          : session.soundAlikeMedicines;
+      const autoSoundAlike = autoAnswers.medicines?.soundAlike && typeof autoAnswers.medicines.value === "string"
+        ? [autoAnswers.medicines.value]
+        : [];
+      const nextSoundAlikes = Array.from(
+        new Set([...session.soundAlikeMedicines, ...(soundAlikeMed ? [soundAlikeMed] : []), ...autoSoundAlike]),
+      );
 
       onUpdateSession({
         ...session,
         answers: nextAnswers,
         redFlags,
         soundAlikeMedicines: nextSoundAlikes,
+        ...(redFlags.length > 0 && !session.redFlaggedAt ? { redFlaggedAt: new Date().toISOString() } : {}),
       });
 
       setPendingConfirm(undefined);
@@ -388,8 +398,11 @@ export function PatientIntake({
         if (idx >= 0) nextFields.splice(idx + 1, 0, "clarification");
       }
 
-      if (stepIndex + 1 < nextFields.length) {
-        setStepIndex(stepIndex + 1);
+      const currentPosition = nextFields.indexOf(field);
+      const afterPosition = currentPosition >= 0 ? currentPosition : stepIndex;
+      const nextIndex = nextFields.findIndex((nextField, index) => index > afterPosition && !nextAnswers[nextField]);
+      if (nextIndex >= 0) {
+        setStepIndex(nextIndex);
         setPhase("question");
       } else {
         setPhase("readback");
@@ -405,11 +418,21 @@ export function PatientIntake({
       confidence = 1,
       extraCodes?: string[],
       soundAlikeMed?: string,
+      transcript?: string,
+      answerOverride?: IntakeAnswer,
     ) => {
-      const base = makeAnswer(field, value, pack, {
-        confidence,
-        ...(editingFromReadback ? { corrected: true } : {}),
-      });
+      const sourceText = transcript ?? (typeof value === "string" ? value : "");
+      const autoAnswers = extractStructuredAnswers(sourceText, pack, session.answers, LANGUAGE_PACKS);
+      delete autoAnswers[field];
+      for (const key of Object.keys(autoAnswers)) {
+        if (!flowFields.includes(key as IntakeField)) delete autoAnswers[key as IntakeField];
+      }
+      const base = answerOverride
+        ? { ...answerOverride, confidence, ...(editingFromReadback ? { corrected: true } : {}) }
+        : makeAnswer(field, value, pack, {
+            confidence,
+            ...(editingFromReadback ? { corrected: true } : {}),
+          });
       const answer: IntakeAnswer = extraCodes
         ? {
             ...base,
@@ -429,12 +452,13 @@ export function PatientIntake({
         field,
         answer,
         displayLabel: label,
+        ...(Object.keys(autoAnswers).length > 0 ? { autoAnswers } : {}),
         ...(extraTerm ? { extraClarifyTerm: extraTerm } : {}),
         ...(soundAlikeMed ? { soundAlikeMed } : {}),
       });
       setPhase("confirm");
     },
-    [pack, editingFromReadback, clarifyTerm],
+    [pack, editingFromReadback, clarifyTerm, session.answers, flowFields],
   );
 
   const handleLowConfidence = useCallback(
@@ -488,6 +512,7 @@ export function PatientIntake({
             pendingConfirm.answer,
             pendingConfirm.soundAlikeMed,
             pendingConfirm.extraClarifyTerm,
+            pendingConfirm.autoAnswers,
           );
         } else if (isNegative(transcript, pack)) {
           setPendingConfirm(undefined);
@@ -507,22 +532,44 @@ export function PatientIntake({
 
       if (phase === "question") {
         if (currentField === "complaint") {
-          stageForConfirmation("complaint", transcript, confidence || 0.9);
+          stageForConfirmation("complaint", transcript, confidence || 0.9, undefined, undefined, transcript);
           return;
         }
         if (currentField === "medicines") {
-          const medMatch = matchMedicineName(transcript);
-          stageForConfirmation(
-            "medicines",
-            medMatch.matchedName,
-            medMatch.confidence,
-            ["MEDICINE_REPORTED"],
-            medMatch.soundAlike ? medMatch.matchedName : undefined,
-          );
+          const extracted = extractStructuredAnswers(transcript, pack, session.answers, LANGUAGE_PACKS).medicines;
+          const match = matchMedicineMention(transcript);
+          const medicine = extracted ?? (match
+            ? {
+                value: match.matchedName,
+                codes: ["MEDICINE_REPORTED"],
+                confidence: match.confidence,
+                ...(match.soundAlike ? { needsStaff: true, soundAlike: true } : {}),
+              }
+            : undefined);
+          if (medicine) {
+            const medicineName = typeof medicine.value === "string" ? medicine.value : medicine.value.join(", ");
+            stageForConfirmation(
+              "medicines",
+              medicineName,
+              medicine.confidence ?? confidence,
+              medicine.codes,
+              medicine.soundAlike ? medicineName : undefined,
+              transcript,
+              medicine,
+            );
+          } else {
+            stageForConfirmation("medicines", transcript, confidence || 0.7, ["MEDICINE_REPORTED"], undefined, transcript);
+          }
           return;
         }
         if (currentField === "conditions") {
-          stageForConfirmation("conditions", transcript, confidence || 0.9, ["CONDITION_REPORTED"]);
+          const condition = extractStructuredAnswers(transcript, pack, session.answers, LANGUAGE_PACKS).conditions;
+          if (condition) {
+            const conditionValue = typeof condition.value === "string" ? condition.value : condition.value.join(", ");
+            stageForConfirmation("conditions", conditionValue, condition.confidence ?? confidence, condition.codes, undefined, transcript, condition);
+          } else {
+            stageForConfirmation("conditions", transcript, confidence || 0.9, ["CONDITION_REPORTED"], undefined, transcript);
+          }
           return;
         }
         if (currentField === "clarification" && clarifyTerm) {
@@ -543,7 +590,7 @@ export function PatientIntake({
 
         const matched = matchSpokenOption(currentField, transcript, pack, LANGUAGE_PACKS);
         if (matched) {
-          stageForConfirmation(currentField, matched.key, matched.confidence);
+          stageForConfirmation(currentField, matched.key, matched.confidence, undefined, undefined, transcript);
         } else {
           handleLowConfidence(transcript);
         }
