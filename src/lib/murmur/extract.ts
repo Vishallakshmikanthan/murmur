@@ -1,5 +1,5 @@
 import speechAliases from "./voice-aliases.json";
-import { makeAnswer } from "./flow";
+import { makeAnswer, resolveAmbiguousTerm } from "./flow";
 import { COMMON_OPD_MEDICINES, matchMedicineName, normalizeSpokenNumbers } from "./speech";
 import type { IntakeAnswers, IntakeField, LanguagePack } from "./types";
 
@@ -116,8 +116,10 @@ export function extractStructuredAnswers(
   }
 
   const ageValue = typeof existingAnswers.age?.value === "string" ? existingAnswers.age.value : undefined;
+  const sexValue = typeof existingAnswers.sex?.value === "string" ? existingAnswers.sex.value : undefined;
   const symptomKeys = pack.options.urgent
     .filter((option) => option.key !== "infantFever" || ageValue === "infant")
+    .filter((option) => option.key !== "pregnancyBleeding" || (sexValue === "female" && (ageValue === "teen" || ageValue === "adult")))
     .filter((option) => {
       const aliases = getAliases(pack, "urgent")[option.key] ?? [];
       return containsPhrase(transcript, option.label) || aliases.some((phrase) => containsPhrase(transcript, phrase));
@@ -144,11 +146,17 @@ export function extractStructuredAnswers(
   const conditions = getAliases(pack, "conditions");
   const conditionCodes: string[] = [];
   const conditionLabels: string[] = [];
-  if ((conditions.hypertension ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
+  const medicineTerms = getAliases(pack, "medicines").unknown ?? [];
+  const mentionsMedication = medicineTerms.some((phrase) => containsPhrase(transcript, phrase));
+  const ambiguousSugar = resolveAmbiguousTerm(transcript, pack) === "sugar";
+  const hypertensionTerms = (conditions.hypertension ?? []).filter((phrase) =>
+    !mentionsMedication || /high|hypertension|उच्च|ഉയർന്ന|உயர்|అధిక|ಅಧಿಕ|উচ্চ|उच्च|ઉચ્ચ|ਉੱਚ|بلند/u.test(phrase),
+  );
+  if (hypertensionTerms.some((phrase) => containsPhrase(transcript, phrase))) {
     conditionCodes.push("CONDITION_HIGH_BLOOD_PRESSURE");
     conditionLabels.push("High blood pressure (patient-reported)");
   }
-  if ((conditions.diabetes ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
+  if (!ambiguousSugar && (conditions.diabetes ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
     conditionCodes.push("CONDITION_DIABETES");
     conditionLabels.push("Diabetes (patient-reported)");
   }

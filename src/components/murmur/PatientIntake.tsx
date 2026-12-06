@@ -252,6 +252,17 @@ export function PatientIntake({
   ]);
 
   const currentField: IntakeField = flowFields[stepIndex] ?? "role";
+  const readbackText = useMemo(
+    () =>
+      flowFields
+        .map((field) => {
+          const label = answerLabel(field, session.answers[field], pack);
+          return label ? `${pack.questions[field]} ${label}` : "";
+        })
+        .filter(Boolean)
+        .join(". "),
+    [flowFields, session.answers, pack],
+  );
 
   const getQuestionText = useCallback(
     (field: IntakeField, activePack: LanguagePack): string => {
@@ -310,14 +321,7 @@ export function PatientIntake({
     } else if (phase === "confirm" && pendingConfirm) {
       say(`${pack.ui.heard}: ${pendingConfirm.displayLabel}. ${pack.ui.correct}?`);
     } else if (phase === "readback") {
-      const summarySpeech = flowFields
-        .map((field) => {
-          const label = answerLabel(field, session.answers[field], pack);
-          return label ? `${pack.questions[field]} ${label}` : "";
-        })
-        .filter(Boolean)
-        .join(". ");
-      say(`${pack.ui.readBack}. ${summarySpeech}`);
+      say(`${pack.ui.readBack}. ${readbackText}`);
     } else if (phase === "urgent") {
       say(pack.ui.urgentNotice);
     } else if (phase === "handover") {
@@ -334,7 +338,7 @@ export function PatientIntake({
     currentField,
     getQuestionText,
     flowFields,
-    session.answers,
+    readbackText,
     say,
   ]);
 
@@ -456,6 +460,7 @@ export function PatientIntake({
         ...(extraTerm ? { extraClarifyTerm: extraTerm } : {}),
         ...(soundAlikeMed ? { soundAlikeMed } : {}),
       });
+      hapticTap();
       setPhase("confirm");
     },
     [pack, editingFromReadback, clarifyTerm, session.answers, flowFields],
@@ -534,6 +539,18 @@ export function PatientIntake({
         if (currentField === "complaint") {
           stageForConfirmation("complaint", transcript, confidence || 0.9, undefined, undefined, transcript);
           return;
+        }
+        if (currentField === "duration" || currentField === "severity" || currentField === "allergies" || currentField === "symptoms") {
+          const structured = extractStructuredAnswers(transcript, pack, session.answers, LANGUAGE_PACKS)[currentField];
+          if (structured) {
+            const structuredValue = typeof structured.value === "string" ? structured.value : structured.value.join(", ");
+            stageForConfirmation(currentField, structuredValue, structured.confidence ?? confidence, structured.codes, undefined, transcript, structured);
+            return;
+          }
+          if (currentField === "symptoms" && [pack.ui.none.toLocaleLowerCase(), "none", "no"].some((word) => transcript.toLocaleLowerCase().trim() === word)) {
+            stageForConfirmation("symptoms", [], confidence || 0.9, [], undefined, transcript);
+            return;
+          }
         }
         if (currentField === "medicines") {
           const extracted = extractStructuredAnswers(transcript, pack, session.answers, LANGUAGE_PACKS).medicines;
@@ -614,6 +631,7 @@ export function PatientIntake({
   const startMic = useCallback(() => {
     if (!speechAvailable) {
       setShowTapFallback(true);
+      setCaption(pack.ui.voiceUnavailable);
       return;
     }
 
@@ -622,6 +640,7 @@ export function PatientIntake({
     const SpeechRec = w["SpeechRecognition"] || w["webkitSpeechRecognition"];
     if (!SpeechRec) {
       setShowTapFallback(true);
+      setCaption(pack.ui.voiceUnavailable);
       return;
     }
 
@@ -677,10 +696,12 @@ export function PatientIntake({
     // 8-second silence detection
     silenceTimerRef.current = window.setTimeout(() => {
       if (!gotResult) {
-        stopMic();
         if (!silencePrompted) {
           setSilencePrompted(true);
           say(getQuestionText(currentField, pack), true);
+          silenceTimerRef.current = window.setTimeout(() => {
+            if (!gotResult) setShowTapFallback(true);
+          }, 8000);
         } else {
           setShowTapFallback(true);
         }
@@ -714,6 +735,7 @@ export function PatientIntake({
   ]);
 
   const handleSelectLanguage = (code: string) => {
+    hapticTap();
     const nextPack = getLanguagePack(code);
     stopMic();
     onUpdateSession({
@@ -730,7 +752,13 @@ export function PatientIntake({
     }
   };
 
+  const openWaitingRoomQr = () => {
+    setQrValue(window.location.origin);
+    setQrDialogOpen(true);
+  };
+
   const handleMarkNeedsStaff = () => {
+    hapticTap();
     const nextAnswer: IntakeAnswer = {
       value: "needs_staff",
       codes: [],
@@ -740,12 +768,19 @@ export function PatientIntake({
   };
 
   const handleSomeoneElseSpeaking = () => {
+    hapticTap();
+    const speaker = session.speaker === "helper" ? "patient" : "helper";
     const nextAnswers: IntakeAnswers = {
       ...session.answers,
-      role: makeAnswer("role", "helper", pack),
+      role: makeAnswer("role", speaker === "helper" ? "helper" : "self", pack),
     };
-    onUpdateSession({ ...session, answers: nextAnswers });
-    say(pack.ui.helper);
+    onUpdateSession({
+      ...session,
+      answers: nextAnswers,
+      speaker,
+      speakerChanges: [...session.speakerChanges, { at: new Date().toISOString(), speaker }],
+    });
+    say(speaker === "helper" ? pack.ui.helper : pack.ui.patient);
   };
 
   const handleReset = () => {
@@ -761,14 +796,9 @@ export function PatientIntake({
     setPictogramMode(false);
     setSelectedSymptoms([]);
     setActiveWalkthrough(null);
-    onUpdateSession({
-      sourceLanguageCode: "en",
-      currentLanguageCode: "en",
-      answers: {},
-      redFlags: [],
-      interpreterNeeded: false,
-      soundAlikeMedicines: [],
-    });
+    setQrDialogOpen(false);
+    setQrValue("");
+    onUpdateSession(createEmptyIntakeSession());
   };
 
   // Interactive scripted journey player
@@ -782,12 +812,9 @@ export function PatientIntake({
     setRetryCount(0);
     setShowTapFallback(false);
     onUpdateSession({
+      ...createEmptyIntakeSession(),
       sourceLanguageCode: demo.language,
       currentLanguageCode: demo.language,
-      answers: {},
-      redFlags: [],
-      interpreterNeeded: false,
-      soundAlikeMedicines: [],
       demoTitle: demo.title,
       translatedComplaint: demo.translation,
     });
@@ -809,7 +836,7 @@ export function PatientIntake({
       } else if (step === 1) {
         setActiveWalkthrough({ demoId, step: 2 });
         if (pendingConfirm) {
-          commitAnswer("complaint", pendingConfirm.answer, undefined, "gas");
+          commitAnswer("complaint", pendingConfirm.answer, undefined, "gas", pendingConfirm.autoAnswers);
         }
       } else if (step === 2) {
         setActiveWalkthrough({ demoId, step: 3 });
@@ -865,7 +892,7 @@ export function PatientIntake({
       } else if (step === 1) {
         setActiveWalkthrough({ demoId, step: 2 });
         if (pendingConfirm) {
-          commitAnswer("complaint", pendingConfirm.answer, undefined, "gas");
+          commitAnswer("complaint", pendingConfirm.answer, undefined, "gas", pendingConfirm.autoAnswers);
         }
       } else if (step === 2) {
         setActiveWalkthrough({ demoId, step: 3 });
@@ -902,7 +929,7 @@ export function PatientIntake({
             <strong>Murmur</strong>
             <span className="brand-sub">OPD Voice Intake</span>
           </div>
-          {session.answers.role?.value === "helper" ? (
+          {session.speaker === "helper" ? (
             <span className="helper-pill">{pack.ui.helper}</span>
           ) : null}
         </div>
@@ -941,7 +968,7 @@ export function PatientIntake({
               onClick={handleSomeoneElseSpeaking}
             >
               <Users aria-hidden="true" />
-              <span>{pack.ui.helper}</span>
+              <span>{session.speaker === "helper" ? pack.ui.patient : pack.ui.helper}</span>
             </Button>
           ) : null}
 
@@ -955,6 +982,16 @@ export function PatientIntake({
           >
             <Languages aria-hidden="true" />
             <span>{pack.native}</span>
+          </Button>
+
+          <Button type="button" variant="outline" size="sm" className="topbar-btn" onClick={openWaitingRoomQr} aria-label="Waiting-room QR" title="Waiting-room QR">
+            <QrCode aria-hidden="true" />
+            <span>QR</span>
+          </Button>
+
+          <Button type="button" variant="outline" size="sm" className="topbar-btn" onClick={onOpenLiveDoctor} aria-label="Open live doctor view" title="Open live doctor view">
+            <MonitorUp aria-hidden="true" />
+            <span>Live view</span>
           </Button>
 
           <Button
@@ -974,6 +1011,21 @@ export function PatientIntake({
           </Button>
         </div>
       </header>
+
+      <Dialog open={qrDialogOpen} onOpenChange={setQrDialogOpen}>
+        <DialogContent className="murmur-qr-dialog">
+          <DialogHeader>
+            <DialogTitle>Waiting-room access</DialogTitle>
+            <DialogDescription>
+              Scan to open Murmur on another device. This prototype does not connect to ABHA or import verified demographics.
+            </DialogDescription>
+          </DialogHeader>
+          <div className="qr-code-frame">
+            <QRCodeSVG value={qrValue || "murmur-clinic-demo"} size={224} level="M" title="Murmur waiting-room link" />
+          </div>
+          <p className="qr-privacy-note">The code contains only this app’s address, never patient details.</p>
+        </DialogContent>
+      </Dialog>
 
       {activeWalkthrough ? (
         <div className="walkthrough-bar">
@@ -1051,14 +1103,12 @@ export function PatientIntake({
             <h1 className="patient-prompt">{pack.ui.sayLanguage}</h1>
 
             <div className="mic-stage">
-              <button
-                type="button"
-                className={`mic-hero-btn ${listening ? "mic-hero-active" : ""}`}
+              <VoiceOrb
+                label={pack.ui.sayLanguage}
+                listening={listening}
+                speaking={isSpeaking}
                 onClick={listening ? stopMic : startMic}
-                aria-label={pack.ui.sayLanguage}
-              >
-                {listening ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
-              </button>
+              />
               {listening ? (
                 <div className="waveform" aria-hidden="true">
                   <span />
@@ -1224,14 +1274,12 @@ export function PatientIntake({
 
             {!pictogramMode ? (
               <div className="mic-stage">
-                <button
-                  type="button"
-                  className={`mic-hero-btn ${listening ? "mic-hero-active" : ""}`}
+                <VoiceOrb
+                  label={getQuestionText(currentField, pack)}
+                  listening={listening}
+                  speaking={isSpeaking}
                   onClick={listening ? stopMic : startMic}
-                  aria-label={getQuestionText(currentField, pack)}
-                >
-                  {listening ? <MicOff aria-hidden="true" /> : <Mic aria-hidden="true" />}
-                </button>
+                />
                 {listening ? (
                   <>
                     <div className="waveform" aria-hidden="true">
@@ -1342,7 +1390,11 @@ export function PatientIntake({
             {currentField === "symptoms" ? (
               <div className="symptoms-step">
                 <div className="option-grid">
-                  {pack.options.urgent.map((opt) => {
+                  {getUrgentOptions(
+                    typeof session.answers.age?.value === "string" ? session.answers.age.value : undefined,
+                    pack,
+                    typeof session.answers.sex?.value === "string" ? session.answers.sex.value : undefined,
+                  ).map((opt) => {
                     const active = selectedSymptoms.includes(opt.key);
                     return (
                       <Button
@@ -1475,12 +1527,36 @@ export function PatientIntake({
           <div className="intake-card confirm-card">
             <p className="eyebrow">{pack.ui.heard}</p>
             <h1 className="patient-prompt">{pendingConfirm.displayLabel}</h1>
+            {pendingConfirm.autoAnswers && Object.keys(pendingConfirm.autoAnswers).length > 0 ? (
+              <div className="auto-capture-list">
+                <strong>Also heard</strong>
+                <ul>
+                  {Object.entries(pendingConfirm.autoAnswers).map(([field, answer]) => {
+                    if (!answer) return null;
+                    const intakeField = field as IntakeField;
+                    return <li key={field}>{pack.questions[intakeField]} — {answerLabel(intakeField, answer, pack)}</li>;
+                  })}
+                </ul>
+              </div>
+            ) : null}
             {pendingConfirm.soundAlikeMed ? (
               <p className="retry-banner">
                 Sound-alike medicine flagged for staff review: {pendingConfirm.soundAlikeMed}
               </p>
             ) : null}
             <p className="confirm-sub">{pack.ui.correct}?</p>
+
+            <div className="mic-stage confirm-voice-stage">
+              <VoiceOrb
+                label={pack.ui.correct}
+                listening={listening}
+                speaking={isSpeaking}
+                thinking={!listening}
+                onClick={listening ? stopMic : startMic}
+              />
+              <p className="mic-hint">{speechAvailable ? pack.ui.tapOrSpeak : pack.ui.voiceUnavailable}</p>
+              {caption ? <div className="live-caption" aria-live="polite"><span>{pack.ui.heard}:</span> <strong>{caption}</strong></div> : null}
+            </div>
 
             <div className="voice-sample-row">
               <span className="sample-label">Say or tap:</span>
@@ -1506,6 +1582,7 @@ export function PatientIntake({
                     pendingConfirm.answer,
                     pendingConfirm.soundAlikeMed,
                     pendingConfirm.extraClarifyTerm,
+                    pendingConfirm.autoAnswers,
                   )
                 }
               >
@@ -1533,10 +1610,21 @@ export function PatientIntake({
           <div className="intake-card">
             <div className="step-meta">
               <span className="eyebrow">{pack.ui.readBack}</span>
-              <Button type="button" variant="ghost" size="sm" onClick={() => say(pack.ui.readBack)}>
+              <Button type="button" variant="ghost" size="sm" onClick={() => say(`${pack.ui.readBack}. ${readbackText}`)}>
                 <Volume2 aria-hidden="true" />
                 <span>{pack.ui.listen}</span>
               </Button>
+            </div>
+
+            <div className="mic-stage readback-voice-stage">
+              <VoiceOrb
+                label={pack.ui.readBack}
+                listening={listening}
+                speaking={isSpeaking}
+                onClick={listening ? stopMic : startMic}
+              />
+              <p className="mic-hint">{speechAvailable ? pack.ui.tapOrSpeak : pack.ui.voiceUnavailable}</p>
+              {caption ? <div className="live-caption" aria-live="polite"><span>{pack.ui.heard}:</span> <strong>{caption}</strong></div> : null}
             </div>
 
             <h1 className="patient-prompt">{pack.ui.summary}</h1>

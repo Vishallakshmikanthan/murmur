@@ -358,10 +358,10 @@
 }
 
 .patient-prompt {
-  font-size: 1.65rem;
+  font-size: 1.75rem;
   line-height: 1.3;
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
   color: oklch(0.14 0.025 255);
 }
 
@@ -399,8 +399,8 @@
 }
 
 .mic-hero-btn {
-  width: 5.5rem;
-  height: 5.5rem;
+  width: 6rem;
+  height: 6rem;
   border-radius: 9999px;
   display: inline-flex;
   align-items: center;
@@ -435,6 +435,69 @@
     0 0 0 10px oklch(0.58 0.24 27 / 0.2),
     0 14px 28px -6px oklch(0.5 0.22 27 / 0.5);
   animation: pulse 1.2s infinite;
+}
+
+.voice-orb {
+  position: relative;
+  isolation: isolate;
+  border: 3px solid var(--background);
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.voice-orb::before,
+.voice-orb::after {
+  position: absolute;
+  inset: -0.6rem;
+  z-index: -1;
+  border: 1px solid var(--ring);
+  border-radius: 9999px;
+  content: "";
+  opacity: 0;
+}
+
+.voice-orb-listening {
+  background: var(--destructive);
+  animation: orbBreathe 1.4s ease-in-out infinite;
+}
+
+.voice-orb-listening::before {
+  animation: orbRipple 1.6s ease-out infinite;
+}
+
+.voice-orb-speaking {
+  background: var(--primary);
+  animation: orbBreathe 0.9s ease-in-out infinite;
+}
+
+.voice-orb-speaking::before,
+.voice-orb-speaking::after {
+  opacity: 0.55;
+  animation: orbRipple 1.5s ease-out infinite;
+}
+
+.voice-orb-speaking::after {
+  animation-delay: 0.45s;
+}
+
+.voice-orb-thinking {
+  animation: orbBreathe 1.8s ease-in-out infinite;
+}
+
+@keyframes orbBreathe {
+  50% { transform: scale(1.04); }
+}
+
+@keyframes orbRipple {
+  0% { transform: scale(0.82); opacity: 0.55; }
+  100% { transform: scale(1.32); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-orb,
+  .voice-orb::before,
+  .voice-orb::after {
+    animation: none;
+  }
 }
 
 .waveform {
@@ -756,6 +819,16 @@
   gap: 1rem;
 }
 
+.body-map-side-controls {
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.body-map-side-controls > * {
+  min-width: 6rem;
+}
+
 .body-map-stage {
   padding: 0.75rem 1.5rem;
   border-radius: 1rem;
@@ -981,6 +1054,9 @@
 }
 
 .summary-alert {
+  position: sticky;
+  top: 0.5rem;
+  z-index: 10;
   padding: 1.1rem 1.25rem;
   border-radius: 1rem;
   background: linear-gradient(135deg, oklch(0.96 0.05 27), oklch(0.98 0.02 27));
@@ -1137,6 +1213,120 @@
   margin-top: 0.4rem;
 }
 
+.unclear-section {
+  background-color: var(--accent);
+  border-color: var(--ring);
+}
+
+.speaker-history {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  background-color: var(--card);
+}
+
+.speaker-history h2 {
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.speaker-history ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+
+.speaker-history time,
+.summary-captured-at {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+}
+
+.live-sync-label {
+  color: var(--primary);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.red-flag-time {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.doctor-actions {
+  max-width: 38rem;
+}
+
+.copy-status,
+.export-note {
+  flex-basis: 100%;
+  color: var(--muted-foreground);
+  font-size: 0.8rem;
+}
+
+.auto-capture-list {
+  width: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border);
+  background-color: var(--accent);
+  text-align: left;
+}
+
+.auto-capture-list ul {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+}
+
+.murmur-qr-dialog {
+  width: min(94vw, 32rem);
+}
+
+.qr-code-frame {
+  display: grid;
+  place-items: center;
+  width: 15rem;
+  height: 15rem;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.75rem;
+  background-color: white;
+  border: 1px solid var(--border);
+}
+
+.qr-code-frame svg {
+  width: 100%;
+  height: 100%;
+}
+
+.qr-privacy-note {
+  color: var(--muted-foreground);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.complaint-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 0.75rem 1.25rem;
+}
+
+.complaint-section .section-label-row {
+  grid-column: 1 / -1;
+}
+
+.complaint-section blockquote {
+  height: 100%;
+  margin: 0;
+}
+
+.complaint-section .translation-row {
+  min-height: 100%;
+  padding-left: 1rem;
+  border-left: 1px solid var(--border);
+}
+
 .summary-footer {
   display: flex;
   align-items: center;
@@ -1157,5 +1347,25 @@
   .doctor-main {
     max-width: 100%;
     padding: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .complaint-section {
+    grid-template-columns: 1fr;
+  }
+
+  .complaint-section .section-label-row {
+    grid-column: auto;
+  }
+
+  .complaint-section .translation-row {
+    padding: 0.75rem 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .doctor-actions {
+    max-width: none;
   }
 }

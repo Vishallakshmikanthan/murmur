@@ -21,8 +21,12 @@ export function getFlowFields(age: string | undefined, sex: string | undefined):
   return fields;
 }
 
-export function getUrgentOptions(age: string | undefined, pack: LanguagePack) {
-  return pack.options.urgent.filter((option) => option.key !== "infantFever" || age === "infant");
+export function getUrgentOptions(age: string | undefined, pack: LanguagePack, sex?: string) {
+  return pack.options.urgent.filter((option) => {
+    if (option.key === "infantFever") return age === "infant";
+    if (option.key === "pregnancyBleeding") return sex === "female" && (age === "teen" || age === "adult");
+    return true;
+  });
 }
 
 export function resolveAmbiguousTerm(text: string, pack: LanguagePack): string | undefined {
