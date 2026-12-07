@@ -22,6 +22,24 @@ describe("Murmur blueprint behavior", () => {
     expect(answers.symptoms?.codes).toContain("SYMPTOM_CHEST_PRESSURE");
   });
 
+  it("keeps numeric duration tied to its unit when another number appears first", () => {
+    const answers = extractStructuredAnswers(
+      "Pain is 8 out of 10 and has lasted 3 days",
+      getLanguagePack("en"),
+      {},
+      LANGUAGE_PACKS,
+    );
+    expect(answers.duration?.numericValue).toBe(3);
+    expect(answers.severity?.numericValue).toBe(8);
+    expect(answers.severity?.numericScale).toBe(10);
+  });
+
+  it("flags look-alike Glipizide and Glyburide names for clinician confirmation", async () => {
+    const { matchMedicineName } = await import("@/lib/murmur/speech");
+    expect(matchMedicineName("Glipizide").soundAlike).toBe(true);
+    expect(matchMedicineName("Glyburide").soundAlike).toBe(true);
+  });
+
   it("does not code an ambiguous gas complaint as a red flag without explicit clarification", () => {
     const answers = extractStructuredAnswers("I have gas", getLanguagePack("en"), {}, LANGUAGE_PACKS);
     expect(getActiveRedFlags(answers)).toEqual([]);

@@ -1,6 +1,7 @@
-- [ ] Complete the full Murmur feature blueprint as a prototype, using the existing coded safety core and JSON language packs.
-- [ ] Add voice-first multi-answer capture, confirmation, language switching, speaker handoff, retry ladder, and unsupported-dialect support.
-- [ ] Finish accessibility, body-map, conditional safety questions, read-back editing, urgent escalation, and clean patient reset.
-- [ ] Add clinician summary provenance, alerts, language switching, live split-view sync, print/copy, and structured JSON/FHIR export.
-- [ ] Add offline-ready app shell and a safe QR/ABHA onboarding demonstration without claiming a live hospital connection.
-- [ ] Test safety, voice parsing, session reset, exports, and the complete patient-to-clinician flow; check the preview and commit.
+- [x] Complete the full Murmur feature blueprint as a prototype, using the existing coded safety core and JSON language packs.
+- [x] Add voice-first multi-answer capture, confirmation, language switching, speaker handoff, retry ladder, and unsupported-dialect support.
+- [x] Finish accessibility, body-map, conditional safety questions, read-back editing, urgent escalation, and clean patient reset.
+- [x] Add clinician summary provenance, alerts, language switching, live split-view sync, print/copy, and structured JSON/FHIR export.
+- [x] Add offline-ready app shell and a safe QR/ABHA onboarding demonstration without claiming a live hospital connection.
+- [ ] Verify the full patient-to-clinician flow and live clinician sync in the browser; review the production offline bundle.
+- [ ] Run final checks, commit the completed prototype changes, and confirm the preview is clean.

@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useRef, useState } from "react";
 
 import { DoctorSummary } from "@/components/murmur/DoctorSummary";
-import { PatientIntake, type IntakeSessionState } from "@/components/murmur/PatientIntake";
+import { PatientIntake } from "@/components/murmur/PatientIntake";
 import { DEMO_SCENARIOS, type DemoId } from "@/lib/murmur/demos";
 import { getActiveRedFlags, getFlowFields } from "@/lib/murmur/flow";
 import { getLanguagePack } from "@/lib/murmur/languages";

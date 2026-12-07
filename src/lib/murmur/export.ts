@@ -41,7 +41,7 @@ export function buildFhirBundle(answers: IntakeAnswers, capturedAt: string) {
             unit: answer.numericScale === 10 ? "score / 10" : answer.numericUnit === "day" ? "days" : "",
             system: answer.numericScale === 10 ? "urn:murmur:severity-scale" : "http://unitsofmeasure.org",
             code: answer.numericScale === 10 ? "score" : answer.numericUnit === "day" ? "d" : "1",
-          } },
+          } }),
       component: answer.codes.map((concept) => ({
         code: { coding: [{ system: "urn:murmur:clinical-concept", code: concept }] },
         valueBoolean: true,

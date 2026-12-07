@@ -32,12 +32,19 @@ function findKey(text: string, options: Record<string, string>, aliases: Record<
 }
 
 function durationFromText(text: string, pack: LanguagePack, allPacks: LanguagePack[]) {
-  const normalized = normalizeSpokenNumbers(text, allPacks);
-  const amountMatch = normalized.match(/(?:^|\s)(\d{1,2})(?=\s|$)/);
-  if (!amountMatch) return undefined;
-  const amount = Number(amountMatch[1]);
+  const normalized = normalizedWords(normalizeSpokenNumbers(text, allPacks));
   const units = [...new Set(allPacks.flatMap((language) => language.durationUnits).concat(["day", "days", "दिन", "நாள்", "రోజు", "দিন", "ದಿನ", "ദിവസം"]))];
-  if (!units.some((unit) => containsPhrase(normalized, unit))) return undefined;
+  const amountMatches = units.flatMap((unit) => {
+    const unitWords = normalizedWords(unit)
+      .split(" ")
+      .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("\\s+");
+    const match = new RegExp(`(?:^|\\s)(\\d{1,2})\\s+${unitWords}(?=\\s|$)`, "u").exec(normalized);
+    return match ? [{ amount: Number(match[1]), position: match.index }] : [];
+  });
+  const nearest = amountMatches.sort((a, b) => a.position - b.position)[0];
+  if (!nearest) return undefined;
+  const amount = nearest.amount;
   const key = amount <= 1 ? "oneDay" : amount <= 6 ? "severalDays" : amount <= 14 ? "week" : amount <= 45 ? "month" : "long";
   const label = pack.options.duration[key];
   return label ? { key, amount, label } : undefined;
@@ -135,8 +142,12 @@ export function extractStructuredAnswers(
     }));
   } else {
     const unknownMedicine = getAliases(pack, "medicines").unknown ?? [];
-    if (unknownMedicine.some((phrase) => containsPhrase(transcript, phrase))) {
-      write("medicines", answerWithCodes("medicines", "BP tablets (name not confirmed)", pack, ["MEDICINE_REPORTED"], {
+    const matchedUnknownMedicine = unknownMedicine.find((phrase) => containsPhrase(transcript, phrase));
+    if (matchedUnknownMedicine) {
+      const label = /bp|blood pressure|பிபி|बीपी|బీపీ|ಬಿಪಿ|ബിപി|বিপি|બીપી|ਬੀਪੀ|بی پی/iu.test(matchedUnknownMedicine)
+        ? "BP tablets (name not confirmed)"
+        : "Medicine reported (name not confirmed)";
+      write("medicines", answerWithCodes("medicines", label, pack, ["MEDICINE_REPORTED"], {
         confidence: 0.58,
         needsStaff: true,
       }));

@@ -119,6 +119,8 @@ export const COMMON_OPD_MEDICINES = [
   "Omeprazole",
   "Pantoprazole",
   "Glimepiride",
+  "Glipizide",
+  "Glyburide",
   "Insulin",
   "Salbutamol",
   "Cetirizine",
@@ -154,7 +156,8 @@ export function matchMedicineName(transcript: string): MedicineMatch {
   }
 
   if (bestScore >= 0.72) {
-    const soundAlike = bestScore < 0.92 || bestScore - runnerUpScore < 0.12;
+    const soundAlikePair = ["Glipizide", "Glyburide"].includes(best);
+    const soundAlike = soundAlikePair || bestScore < 0.92 || bestScore - runnerUpScore < 0.12;
     return { matchedName: best, soundAlike, confidence: bestScore };
   }
 

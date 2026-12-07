@@ -51,6 +51,7 @@ import {
   isAffirmative,
   isNegative,
   isSpeechRecognitionSupported,
+  isSpeechSynthesisSupported,
   matchMedicineName,
   matchSpokenLanguage,
   matchSpokenOption,
@@ -227,6 +228,11 @@ export function PatientIntake({
   const say = useCallback(
     (text: string, slow = false, speechCodeOverride?: string) => {
       if (muted) return;
+      if (!isSpeechSynthesisSupported()) {
+        setCaption(text);
+        setIsSpeaking(false);
+        return;
+      }
       speakText(text, speechCodeOverride ?? pack.speechCode, slow, setIsSpeaking);
     },
     [muted, pack.speechCode],
@@ -1468,14 +1474,29 @@ export function PatientIntake({
                   disabled={!freeText.trim()}
                   onClick={() => {
                     if (currentField === "medicines") {
-                      const med = matchMedicineName(freeText.trim());
-                      stageForConfirmation(
-                        "medicines",
-                        med.matchedName,
-                        med.confidence,
-                        ["MEDICINE_REPORTED"],
-                        med.soundAlike ? med.matchedName : undefined,
-                      );
+                      const extracted = extractStructuredAnswers(freeText.trim(), pack, session.answers, LANGUAGE_PACKS).medicines;
+                      if (extracted) {
+                        const name = typeof extracted.value === "string" ? extracted.value : extracted.value.join(", ");
+                        stageForConfirmation(
+                          "medicines",
+                          name,
+                          extracted.confidence ?? 0.6,
+                          extracted.codes,
+                          extracted.soundAlike ? name : undefined,
+                          freeText.trim(),
+                          extracted,
+                        );
+                      } else {
+                        const med = matchMedicineMention(freeText.trim()) ?? matchMedicineName(freeText.trim());
+                        stageForConfirmation(
+                          "medicines",
+                          med.matchedName,
+                          med.confidence,
+                          ["MEDICINE_REPORTED"],
+                          med.soundAlike ? med.matchedName : undefined,
+                          freeText.trim(),
+                        );
+                      }
                     } else {
                       stageForConfirmation("conditions", freeText.trim(), 0.95, [
                         "CONDITION_REPORTED",
