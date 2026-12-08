@@ -135,7 +135,10 @@ export function answerLabel(
   pack: LanguagePack,
 ): string | undefined {
   if (!answer) return undefined;
-  if (answer.needsStaff) return pack.ui.callStaff;
+  if (answer.needsStaff) {
+    if (answer.value === "needs_staff") return pack.ui.callStaff;
+    return Array.isArray(answer.value) ? answer.value.join(", ") : answer.value;
+  }
   if (Array.isArray(answer.value)) {
     if (field === "symptoms") {
       const labels = answer.value

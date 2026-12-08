@@ -131,7 +131,7 @@ function Index() {
           ? { translatedComplaint: session.translatedComplaint }
           : {})}
         redFlags={session.redFlags}
-        redFlaggedAt={session.redFlaggedAt}
+        {...(session.redFlaggedAt ? { redFlaggedAt: session.redFlaggedAt } : {})}
         capturedAt={session.capturedAt}
         speakerChanges={session.speakerChanges}
         liveReadOnly={liveDoctorView}

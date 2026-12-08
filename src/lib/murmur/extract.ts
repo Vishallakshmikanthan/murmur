@@ -141,7 +141,7 @@ export function extractStructuredAnswers(
       ...(medicine.soundAlike ? { needsStaff: true, soundAlike: true } : {}),
     }));
   } else {
-    const unknownMedicine = getAliases(pack, "medicines").unknown ?? [];
+    const unknownMedicine = getAliases(pack, "medicines")["unknown"] ?? [];
     const matchedUnknownMedicine = unknownMedicine.find((phrase) => containsPhrase(transcript, phrase));
     if (matchedUnknownMedicine) {
       const label = /bp|blood pressure|பிபி|बीपी|బీపీ|ಬಿಪಿ|ബിപി|বিপি|બીપી|ਬੀਪੀ|بی پی/iu.test(matchedUnknownMedicine)
@@ -157,17 +157,17 @@ export function extractStructuredAnswers(
   const conditions = getAliases(pack, "conditions");
   const conditionCodes: string[] = [];
   const conditionLabels: string[] = [];
-  const medicineTerms = getAliases(pack, "medicines").unknown ?? [];
+  const medicineTerms = getAliases(pack, "medicines")["unknown"] ?? [];
   const mentionsMedication = medicineTerms.some((phrase) => containsPhrase(transcript, phrase));
   const ambiguousSugar = resolveAmbiguousTerm(transcript, pack) === "sugar";
-  const hypertensionTerms = (conditions.hypertension ?? []).filter((phrase) =>
+  const hypertensionTerms = (conditions["hypertension"] ?? []).filter((phrase) =>
     !mentionsMedication || /high|hypertension|उच्च|ഉയർന്ന|உயர்|అధిక|ಅಧಿಕ|উচ্চ|उच्च|ઉચ્ચ|ਉੱਚ|بلند/u.test(phrase),
   );
   if (hypertensionTerms.some((phrase) => containsPhrase(transcript, phrase))) {
     conditionCodes.push("CONDITION_HIGH_BLOOD_PRESSURE");
     conditionLabels.push("High blood pressure (patient-reported)");
   }
-  if (!ambiguousSugar && (conditions.diabetes ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
+  if (!ambiguousSugar && (conditions["diabetes"] ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
     conditionCodes.push("CONDITION_DIABETES");
     conditionLabels.push("Diabetes (patient-reported)");
   }
@@ -176,7 +176,7 @@ export function extractStructuredAnswers(
   }
 
   const allergies = getAliases(pack, "allergies");
-  if ((allergies.penicillin ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
+  if ((allergies["penicillin"] ?? []).some((phrase) => containsPhrase(transcript, phrase))) {
     write("allergies", answerWithCodes("allergies", "Penicillin allergy reported", pack, ["ALLERGY_REPORTED", "ALLERGY_PENICILLIN"], {
       confidence: 0.9,
       needsStaff: true,

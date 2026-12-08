@@ -22,10 +22,22 @@ export function BodyMap({ pack, selected, onSelect }: BodyMapProps) {
   return (
     <div className="body-map-wrapper">
       <div className="body-map-side-controls" role="group" aria-label="Body view">
-        <Button type="button" variant={side === "front" ? "default" : "outline"} onClick={() => setSide("front")}>
+        <Button
+          type="button"
+          variant="outline"
+          className={side === "front" ? "body-map-side-selected" : ""}
+          aria-pressed={side === "front"}
+          onClick={() => setSide("front")}
+        >
           Front
         </Button>
-        <Button type="button" variant={side === "back" ? "default" : "outline"} onClick={() => setSide("back")}>
+        <Button
+          type="button"
+          variant="outline"
+          className={side === "back" ? "body-map-side-selected" : ""}
+          aria-pressed={side === "back"}
+          onClick={() => setSide("back")}
+        >
           Back
         </Button>
       </div>

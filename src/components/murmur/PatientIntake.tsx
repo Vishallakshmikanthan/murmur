@@ -100,17 +100,19 @@ type VoiceOrbProps = {
   label: string;
   listening: boolean;
   speaking: boolean;
+  amplitude?: number;
   thinking?: boolean;
   onClick: () => void;
 };
 
-function VoiceOrb({ label, listening, speaking, thinking = false, onClick }: VoiceOrbProps) {
-  const stateClass = listening ? "voice-orb-listening" : speaking ? "voice-orb-speaking" : thinking ? "voice-orb-thinking" : "";
+function VoiceOrb({ label, listening, speaking, amplitude = 0, thinking = false, onClick }: VoiceOrbProps) {
+  const activityClass = listening ? "voice-orb-listening" : speaking ? "voice-orb-speaking" : thinking ? "voice-orb-thinking" : "";
+  const amplitudeClass = amplitude > 0.62 ? "voice-orb-level-high" : amplitude > 0.24 ? "voice-orb-level-mid" : "";
   return (
     <Button
       type="button"
       variant="ghost"
-      className={`mic-hero-btn voice-orb ${stateClass}`}
+      className={`mic-hero-btn voice-orb ${activityClass} ${amplitudeClass}`}
       onClick={onClick}
       aria-label={label}
       aria-pressed={listening}
@@ -191,6 +193,7 @@ export function PatientIntake({
 
   const [listening, setListening] = useState(false);
   const [isSpeaking, setIsSpeaking] = useState(false);
+  const [micAmplitude, setMicAmplitude] = useState(0);
   const [muted, setMuted] = useState(false);
   const [caption, setCaption] = useState("");
   const [freeText, setFreeText] = useState("");
@@ -224,6 +227,59 @@ export function PatientIntake({
       window.speechSynthesis.getVoices();
     }
   }, []);
+
+  useEffect(() => {
+    if (!listening || typeof navigator === "undefined" || !navigator.mediaDevices?.getUserMedia) {
+      setMicAmplitude(0);
+      return;
+    }
+
+    let cancelled = false;
+    let stream: MediaStream | undefined;
+    let audioContext: AudioContext | undefined;
+    let animationFrame = 0;
+    let lastSampleAt = 0;
+
+    const monitorLevel = async () => {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({
+          audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
+        });
+        if (cancelled) {
+          stream.getTracks().forEach((track) => track.stop());
+          return;
+        }
+        if (!window.AudioContext) return;
+        audioContext = new window.AudioContext();
+        const analyser = audioContext.createAnalyser();
+        analyser.fftSize = 256;
+        audioContext.createMediaStreamSource(stream).connect(analyser);
+        const samples = new Uint8Array(analyser.fftSize);
+
+        const sample = (now: number) => {
+          if (now - lastSampleAt >= 100) {
+            analyser.getByteTimeDomainData(samples);
+            const meanSquare = samples.reduce((sum, value) => sum + ((value - 128) / 128) ** 2, 0) / samples.length;
+            if (!cancelled) setMicAmplitude(Math.min(1, Math.sqrt(meanSquare) * 3.5));
+            lastSampleAt = now;
+          }
+          animationFrame = window.requestAnimationFrame(sample);
+        };
+
+        animationFrame = window.requestAnimationFrame(sample);
+      } catch {
+        if (!cancelled) setMicAmplitude(0);
+      }
+    };
+
+    void monitorLevel();
+    return () => {
+      cancelled = true;
+      window.cancelAnimationFrame(animationFrame);
+      stream?.getTracks().forEach((track) => track.stop());
+      if (audioContext) void audioContext.close();
+    };
+  }, [listening]);
 
   const say = useCallback(
     (text: string, slow = false, speechCodeOverride?: string) => {
@@ -269,6 +325,18 @@ export function PatientIntake({
         .join(". "),
     [flowFields, session.answers, pack],
   );
+  const confirmationText = useMemo(() => {
+    if (!pendingConfirm) return "";
+    const additional = Object.entries(pendingConfirm.autoAnswers ?? {})
+      .flatMap(([field, answer]) => {
+        if (!answer) return [];
+        const intakeField = field as IntakeField;
+        const label = answerLabel(intakeField, answer, pack);
+        return label ? [`${pack.questions[intakeField]} ${label}`] : [];
+      })
+      .join(". ");
+    return `${pack.ui.heard}: ${pendingConfirm.displayLabel}${additional ? `. ${additional}` : ""}. ${pack.ui.correct}?`;
+  }, [pendingConfirm, pack]);
 
   const getQuestionText = useCallback(
     (field: IntakeField, activePack: LanguagePack): string => {
@@ -325,7 +393,7 @@ export function PatientIntake({
       const slow = retryCount >= 1;
       say(getQuestionText(currentField, pack), slow);
     } else if (phase === "confirm" && pendingConfirm) {
-      say(`${pack.ui.heard}: ${pendingConfirm.displayLabel}. ${pack.ui.correct}?`);
+      say(confirmationText, true);
     } else if (phase === "readback") {
       say(`${pack.ui.readBack}. ${readbackText}`);
     } else if (phase === "urgent") {
@@ -345,6 +413,7 @@ export function PatientIntake({
     getQuestionText,
     flowFields,
     readbackText,
+    confirmationText,
     say,
   ]);
 
@@ -1113,6 +1182,7 @@ export function PatientIntake({
                 label={pack.ui.sayLanguage}
                 listening={listening}
                 speaking={isSpeaking}
+                amplitude={micAmplitude}
                 onClick={listening ? stopMic : startMic}
               />
               {listening ? (
@@ -1284,6 +1354,7 @@ export function PatientIntake({
                   label={getQuestionText(currentField, pack)}
                   listening={listening}
                   speaking={isSpeaking}
+                  amplitude={micAmplitude}
                   onClick={listening ? stopMic : startMic}
                 />
                 {listening ? (
@@ -1572,6 +1643,7 @@ export function PatientIntake({
                 label={pack.ui.correct}
                 listening={listening}
                 speaking={isSpeaking}
+                amplitude={micAmplitude}
                 thinking={!listening}
                 onClick={listening ? stopMic : startMic}
               />
@@ -1642,6 +1714,7 @@ export function PatientIntake({
                 label={pack.ui.readBack}
                 listening={listening}
                 speaking={isSpeaking}
+                amplitude={micAmplitude}
                 onClick={listening ? stopMic : startMic}
               />
               <p className="mic-hint">{speechAvailable ? pack.ui.tapOrSpeak : pack.ui.voiceUnavailable}</p>

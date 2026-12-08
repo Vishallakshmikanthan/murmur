@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { extractStructuredAnswers } from "@/lib/murmur/extract";
 import { buildFhirBundle } from "@/lib/murmur/export";
-import { getActiveRedFlags, getFlowFields, getUrgentOptions } from "@/lib/murmur/flow";
+import { answerLabel, getActiveRedFlags, getFlowFields, getUrgentOptions } from "@/lib/murmur/flow";
 import { getLanguagePack, LANGUAGE_PACKS } from "@/lib/murmur/languages";
 import { createEmptyIntakeSession } from "@/lib/murmur/session";
 
@@ -45,6 +45,15 @@ describe("Murmur blueprint behavior", () => {
     expect(getActiveRedFlags(answers)).toEqual([]);
   });
 
+  it("keeps the reported medication visible while marking it for staff verification", () => {
+    const label = answerLabel(
+      "medicines",
+      { value: "BP tablets (name not confirmed)", codes: ["MEDICINE_REPORTED"], needsStaff: true },
+      getLanguagePack("en"),
+    );
+    expect(label).toBe("BP tablets (name not confirmed)");
+  });
+
   it("shows infant fever and pregnancy bleeding only in relevant demographic contexts", () => {
     const en = getLanguagePack("en");
     expect(getUrgentOptions(undefined, en).some((option) => option.key === "infantFever")).toBe(false);
@@ -71,8 +80,12 @@ describe("Murmur blueprint behavior", () => {
     expect(bundle.resourceType).toBe("Bundle");
     expect(bundle.type).toBe("collection");
     expect(bundle.entry).toHaveLength(2);
-    expect(bundle.entry[0]?.resource.status).toBe("preliminary");
-    expect(bundle.entry[0]?.resource.valueQuantity?.value).toBe(3);
+    const durationResource = bundle.entry[0]?.resource;
+    expect(durationResource?.status).toBe("preliminary");
+    if (!durationResource || !("valueQuantity" in durationResource)) {
+      throw new Error("Duration was not exported as a numeric quantity");
+    }
+    expect(durationResource.valueQuantity.value).toBe(3);
     expect(bundle.entry[1]?.resource.meta.tag[0]?.code).toBe("patient-reported-not-verified");
   });
 

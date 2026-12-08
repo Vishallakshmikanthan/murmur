@@ -460,6 +460,14 @@
   animation: orbBreathe 1.4s ease-in-out infinite;
 }
 
+.voice-orb-level-mid {
+  box-shadow: 0 0 0 11px var(--ring), 0 14px 28px -6px var(--primary);
+}
+
+.voice-orb-level-high {
+  box-shadow: 0 0 0 15px var(--ring), 0 18px 34px -6px var(--primary);
+}
+
 .voice-orb-listening::before {
   animation: orbRipple 1.6s ease-out infinite;
 }
@@ -827,6 +835,12 @@
 
 .body-map-side-controls > * {
   min-width: 6rem;
+}
+
+.body-map-side-controls .body-map-side-selected {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  border-color: var(--primary);
 }
 
 .body-map-stage {
