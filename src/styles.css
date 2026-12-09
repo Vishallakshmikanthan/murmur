@@ -837,10 +837,16 @@
   min-width: 6rem;
 }
 
-.body-map-side-controls .body-map-side-selected {
-  background-color: var(--primary);
-  color: var(--primary-foreground);
-  border-color: var(--primary);
+.body-map-side-controls button[aria-pressed="true"] {
+  background-color: var(--primary) !important;
+  color: var(--primary-foreground) !important;
+  border-color: var(--primary) !important;
+}
+
+.body-map-side-controls button[aria-pressed="false"] {
+  background-color: var(--background) !important;
+  color: var(--foreground) !important;
+  border-color: var(--border) !important;
 }
 
 .body-map-stage {
